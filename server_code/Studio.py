@@ -3,6 +3,7 @@ import math
 import secrets
 from typing import Any
 
+from anvil import Media
 import anvil.server
 import anvil.users
 from anvil.tables import app_tables, in_transaction
@@ -10,10 +11,163 @@ from anvil.tables import app_tables, in_transaction
 
 IN_CALL = "In-Call"
 OUT_CALL = "Out-Call"
-BOOKING_SLOTS = ["09:00", "11:00", "13:00", "15:00", "17:00"]
+DEFAULT_BOOKING_SLOTS = ["09:00", "11:00", "13:00", "15:00", "17:00"]
 TRAVEL_FEE = 25.0
-ROLES = ("owner", "manager", "therapist", "receptionist")
+ADMIN_ROLES = ("owner", "admin")
+MANAGER_ROLES = ADMIN_ROLES + ("manager",)
+BOOKING_ROLES = MANAGER_ROLES + ("receptionist", "therapist")
+INVENTORY_ROLES = MANAGER_ROLES + ("receptionist",)
+ROLES = ADMIN_ROLES + ("manager", "therapist", "receptionist")
 BOOKING_STATUSES = ("pending", "confirmed", "completed", "cancelled")
+
+DEFAULT_SITE_SETTINGS: dict[str, Any] = {
+    "brand_title": "SABAI SABAI THAI MASSAGE & SPA",
+    "subtitle": "THAI MASSAGE & SPA · CARE THAT MEETS YOU HERE",
+    "hero_eyebrow": "A slower kind of care",
+    "hero_title": "Make room to\nfeel like yourself.",
+    "hero_lede": "Thoughtful massage, tailored to the way you live. Settle into our quiet studio or let us bring the calm to you.",
+    "hero_note": "Unhurried care. Experienced hands. Your pace.",
+    "intro_heading": "THE SABAI SABAI WAY",
+    "intro_copy": "Better days begin with a little space to breathe. We make every session personal, grounded, and easy to fit into real life.",
+    "services_eyebrow": "Choose what you need",
+    "services_title": "Care, at your pace.",
+    "services_description": "Every session is shaped around you. Start with a favorite or let us help you find the right fit.",
+    "incall_title": "Come in and exhale.",
+    "incall_description": "Unplug in our welcoming treatment room. Your session, your quiet, your time.",
+    "outcall_title": "We’ll meet you there.",
+    "outcall_description": "Enjoy the same considered care in your home, hotel, or private space.",
+    "therapists_eyebrow": "Meet your practitioners",
+    "therapists_title": "Find your therapist.",
+    "therapists_description": "Choose a practitioner who fits your needs. Online appointments are available with published therapist profiles.",
+    "booking_eyebrow": "Your time starts here",
+    "booking_title": "Book a moment\nfor yourself.",
+    "booking_description": "Choose a treatment, where you’d like it, and a time that works. We’ll follow up to confirm your request.",
+    "booking_notice": "No payment is taken online. Your appointment is confirmed by our team.",
+    "consultation_eyebrow": "Prepare for your visit",
+    "consultation_title": "Private consultation.",
+    "consultation_description": "Use the private booking reference shown after you request a session. Only your studio manager and assigned therapist can review these answers.",
+    "rating_eyebrow": "After your session",
+    "rating_title": "Share a rating.",
+    "rating_description": "Ratings are accepted after the studio marks your session complete.",
+    "footer_tagline": "CARE THAT MEETS YOU HERE",
+    "contact_email": "",
+    "contact_phone": "",
+    "contact_address": "",
+    "travel_fee": TRAVEL_FEE,
+    "advance_days": 90,
+    "booking_slots": list(DEFAULT_BOOKING_SLOTS),
+}
+
+SITE_TEXT_LIMITS = {
+    "brand_title": 80, "subtitle": 120, "hero_eyebrow": 100,
+    "hero_title": 120, "hero_lede": 500, "hero_note": 160,
+    "intro_heading": 100, "intro_copy": 500, "services_eyebrow": 100,
+    "services_title": 120, "services_description": 500,
+    "incall_title": 120, "incall_description": 500,
+    "outcall_title": 120, "outcall_description": 500,
+    "therapists_eyebrow": 100, "therapists_title": 120,
+    "therapists_description": 500, "booking_eyebrow": 100,
+    "booking_title": 120, "booking_description": 500,
+    "booking_notice": 300, "consultation_eyebrow": 100,
+    "consultation_title": 120, "consultation_description": 500,
+    "rating_eyebrow": 100, "rating_title": 120,
+    "rating_description": 500, "footer_tagline": 120,
+    "contact_email": 254, "contact_phone": 40, "contact_address": 240,
+}
+
+
+def _site_settings_row() -> Any:
+    return next(iter(app_tables.site_settings.search()), None)
+
+
+def _site_configuration() -> tuple[dict[str, Any], Any]:
+    row = _site_settings_row()
+    config = dict(DEFAULT_SITE_SETTINGS)
+    if row is not None:
+        saved = row["config"] or {}
+        config.update({key: value for key, value in saved.items() if key in DEFAULT_SITE_SETTINGS})
+    logo = row["logo"] if row is not None else None
+    return config, logo
+
+
+def _booking_slots() -> list[str]:
+    config, _ = _site_configuration()
+    return list(config["booking_slots"])
+
+
+@anvil.server.callable
+def get_public_site_settings() -> dict[str, Any]:
+    config, logo = _site_configuration()
+    return {"settings": config, "logo": logo}
+
+
+@anvil.server.callable(require_user=True)
+def get_admin_site_settings() -> dict[str, Any]:
+    if not _has_role(_profile(), ADMIN_ROLES):
+        return {"ok": False, "message": "Only an admin or owner can edit website settings."}
+    config, logo = _site_configuration()
+    return {"ok": True, "settings": config, "logo": logo}
+
+
+@anvil.server.callable(require_user=True)
+def save_site_settings(settings: dict[str, Any], logo: Media | None = None) -> dict[str, Any]:
+    if not _has_role(_profile(), ADMIN_ROLES):
+        return {"ok": False, "message": "Only an admin or owner can edit website settings."}
+    if not isinstance(settings, dict):
+        return {"ok": False, "message": "Website settings were not received. Refresh and try again."}
+
+    normalized = dict(DEFAULT_SITE_SETTINGS)
+    for key, limit in SITE_TEXT_LIMITS.items():
+        value = settings.get(key, DEFAULT_SITE_SETTINGS[key])
+        if not isinstance(value, str):
+            return {"ok": False, "message": "Check the website text fields and try again."}
+        value = value.strip()
+        if len(value) > limit:
+            return {"ok": False, "message": "Keep each website text field under its character limit."}
+        normalized[key] = value
+    if not normalized["brand_title"]:
+        return {"ok": False, "message": "The site name cannot be blank."}
+
+    try:
+        travel_fee = float(settings.get("travel_fee", TRAVEL_FEE))
+        advance_days = int(settings.get("advance_days", 90))
+    except (TypeError, ValueError):
+        return {"ok": False, "message": "Enter a valid travel fee and booking window."}
+    if not math.isfinite(travel_fee) or travel_fee < 0 or travel_fee > 5000:
+        return {"ok": False, "message": "Travel fee must be between $0 and $5,000."}
+    if advance_days < 1 or advance_days > 365:
+        return {"ok": False, "message": "Online bookings can be open from 1 to 365 days ahead."}
+    slots_text = settings.get("booking_slots", "")
+    if not isinstance(slots_text, str):
+        return {"ok": False, "message": "Enter booking times separated by commas."}
+    slots = sorted({slot.strip() for slot in slots_text.split(",") if slot.strip()})
+    if not slots:
+        return {"ok": False, "message": "Add at least one available booking time."}
+    for slot in slots:
+        parts = slot.split(":")
+        if len(parts) != 2 or not all(part.isdigit() for part in parts):
+            return {"ok": False, "message": "Use 24-hour times such as 09:00, 13:30."}
+        hour, minute = int(parts[0]), int(parts[1])
+        if hour < 8 or hour > 21 or minute not in (0, 30) or len(parts[0]) != 2 or len(parts[1]) != 2:
+            return {"ok": False, "message": "Booking times must use 30-minute steps between 08:00 and 21:30."}
+    normalized["travel_fee"] = round(travel_fee, 2)
+    normalized["advance_days"] = advance_days
+    normalized["booking_slots"] = slots
+
+    if logo is not None:
+        if not logo.content_type.startswith("image/"):
+            return {"ok": False, "message": "Choose an image file for the site logo."}
+        if logo.length > 5 * 1024 * 1024:
+            return {"ok": False, "message": "Choose a logo image under 5 MB."}
+
+    row = _site_settings_row()
+    if row is None:
+        app_tables.site_settings.add_row(config=normalized, logo=logo)
+    elif logo is None:
+        row.update(config=normalized)
+    else:
+        row.update(config=normalized, logo=logo)
+    return {"ok": True, "message": "Website settings saved."}
 
 
 @in_transaction
@@ -55,8 +209,11 @@ def _profile() -> Any:
         return None
 
     if not user.get("role"):
-        if len(app_tables.users.search(role="owner")) == 0:
-            role = "owner"
+        if (
+            len(app_tables.users.search(role="owner")) == 0
+            and len(app_tables.users.search(role="admin")) == 0
+        ):
+            role = "admin"
         else:
             role = "therapist"
         user.update(
@@ -273,7 +430,8 @@ def get_open_slots(
         appointment_date = appointment_date.date()
     if not isinstance(appointment_date, date) or appointment_date <= date.today():
         return []
-    if appointment_date > date.today() + timedelta(days=90):
+    config, _ = _site_configuration()
+    if appointment_date > date.today() + timedelta(days=int(config["advance_days"])):
         return []
     if (
         not isinstance(service_id, str) or not service_id
@@ -293,7 +451,7 @@ def get_open_slots(
         return []
     duration = int(service["duration_minutes"] or 60)
     return [
-        slot for slot in BOOKING_SLOTS
+        slot for slot in list(config["booking_slots"])
         if _slot_is_open(appointment_date, slot, duration, therapist_profile_id)
     ]
 
@@ -312,12 +470,13 @@ def submit_booking(
     notes: str = "",
 ) -> dict[str, Any]:
     _seed_services()
+    config, _ = _site_configuration()
     if isinstance(appointment_date, datetime):
         appointment_date = appointment_date.date()
     if not isinstance(appointment_date, date) or appointment_date <= date.today():
         return {"ok": False, "message": "Choose a date starting tomorrow."}
-    if appointment_date > date.today() + timedelta(days=90):
-        return {"ok": False, "message": "Bookings are available up to 90 days ahead."}
+    if appointment_date > date.today() + timedelta(days=int(config["advance_days"])):
+        return {"ok": False, "message": "Bookings are available up to {} days ahead.".format(config["advance_days"])}
 
     name = customer_name.strip() if isinstance(customer_name, str) else ""
     email = customer_email.strip().lower() if isinstance(customer_email, str) else ""
@@ -358,8 +517,8 @@ def submit_booking(
     duration = int(service["duration_minutes"] or 60)
     price = _money(service["price"])
     if service_mode == OUT_CALL:
-        price = round(price + TRAVEL_FEE, 2)
-    if time_slot not in BOOKING_SLOTS:
+        price = round(price + float(config["travel_fee"]), 2)
+    if time_slot not in list(config["booking_slots"]):
         return {"ok": False, "message": "Choose a listed appointment time."}
     therapist = app_tables.therapist_profiles.get_by_id(therapist_profile_id) if isinstance(therapist_profile_id, str) else None
     if therapist is None or not therapist["active"]:
@@ -399,10 +558,10 @@ def get_dashboard_data() -> dict[str, Any]:
         return {"ok": False, "message": "This account does not have studio access."}
     _seed_services()
     role = user["role"]
-    is_manager = role in ("owner", "manager")
-    can_bookings = role in ("owner", "manager", "receptionist", "therapist")
-    can_inventory = role in ("owner", "manager", "receptionist")
-    can_clients = role in ("owner", "manager")
+    is_manager = role in MANAGER_ROLES
+    can_bookings = role in BOOKING_ROLES
+    can_inventory = role in INVENTORY_ROLES
+    can_clients = role in MANAGER_ROLES
     today = date.today()
 
     own_therapist = app_tables.therapist_profiles.get(user_email=user["email"]) if role == "therapist" else None
@@ -446,7 +605,7 @@ def get_dashboard_data() -> dict[str, Any]:
 
     bar_products = []
     if can_inventory:
-        for row in app_tables.bar_products.search(active=True):
+        for row in app_tables.bar_products.search():
             quantity = float(row["quantity"] or 0)
             reorder_level = float(row["reorder_level"] or 0)
             low_stock = quantity <= reorder_level
@@ -457,9 +616,11 @@ def get_dashboard_data() -> dict[str, Any]:
                 "price": _money(row["price"]),
                 "quantity": quantity,
                 "reorder_level": reorder_level,
+                "active": bool(row["active"]),
                 "low_stock": low_stock,
                 "detail": "{} in stock · USD {:,.2f} · {}".format(
-                    quantity, _money(row["price"]), "RESTOCK" if low_stock else row["category"] or "Ready to serve"
+                    quantity, _money(row["price"]),
+                    "Archived" if not row["active"] else "RESTOCK" if low_stock else row["category"] or "Ready to serve"
                 ),
             })
         bar_products.sort(key=lambda item: str(item["name"]).lower())
@@ -644,7 +805,7 @@ def get_dashboard_data() -> dict[str, Any]:
 @anvil.server.callable(require_user=True)
 def update_booking_status(booking_id: str, status: str) -> dict[str, Any]:
     user = _profile()
-    if not _has_role(user, ("owner", "manager", "receptionist", "therapist")):
+    if not _has_role(user, BOOKING_ROLES):
         return {"ok": False, "message": "You do not have permission to update bookings."}
     allowed_statuses = BOOKING_STATUSES
     if user["role"] == "therapist":
@@ -667,8 +828,8 @@ def update_booking_status(booking_id: str, status: str) -> dict[str, Any]:
 @anvil.server.callable(require_user=True)
 def update_staff_profile(user_id: str, role: str, full_name: str, pay_rate: float) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner",)):
-        return {"ok": False, "message": "Only an owner can manage team roles and pay rates."}
+    if not _has_role(current, ADMIN_ROLES):
+        return {"ok": False, "message": "Only an admin or owner can manage team roles and pay rates."}
     if role not in ROLES:
         return {"ok": False, "message": "Choose a valid team role."}
     name = full_name.strip() if isinstance(full_name, str) else ""
@@ -685,10 +846,14 @@ def update_staff_profile(user_id: str, role: str, full_name: str, pay_rate: floa
     target = app_tables.users.get_by_id(user_id)
     if target is None:
         return {"ok": False, "message": "Team member not found. Refresh the dashboard."}
-    if target.get_id() == current.get_id() and role != "owner":
-        return {"ok": False, "message": "Keep at least one owner account active."}
-    if target.get("role") == "owner" and role != "owner" and len(app_tables.users.search(role="owner")) <= 1:
-        return {"ok": False, "message": "The studio needs at least one owner."}
+    full_access_count = sum(
+        1 for member in app_tables.users.search()
+        if member.get("enabled", True) and member.get("role") in ADMIN_ROLES
+    )
+    if target.get_id() == current.get_id() and role not in ADMIN_ROLES:
+        return {"ok": False, "message": "Keep at least one admin or owner account active."}
+    if target.get("role") in ADMIN_ROLES and role not in ADMIN_ROLES and full_access_count <= 1:
+        return {"ok": False, "message": "The studio needs at least one active admin or owner."}
     target.update(role=role, full_name=name, pay_rate=round(rate, 2))
     return {"ok": True, "message": "Team profile updated."}
 
@@ -703,7 +868,7 @@ def add_inventory_item(
     unit_cost: float,
 ) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager", "receptionist")):
+    if not _has_role(current, INVENTORY_ROLES):
         return {"ok": False, "message": "You do not have permission to manage inventory."}
     item_name = name.strip() if isinstance(name, str) else ""
     item_category = category.strip() if isinstance(category, str) else "General"
@@ -731,9 +896,50 @@ def add_inventory_item(
 
 
 @anvil.server.callable(require_user=True)
+def update_inventory_item(
+    item_id: str,
+    name: str,
+    category: str,
+    quantity: float,
+    unit: str,
+    reorder_level: float,
+    unit_cost: float,
+) -> dict[str, Any]:
+    current = _profile()
+    if not _has_role(current, INVENTORY_ROLES):
+        return {"ok": False, "message": "You do not have permission to manage inventory."}
+    if not isinstance(item_id, str) or not item_id:
+        return {"ok": False, "message": "Choose an inventory item."}
+    row = app_tables.inventory_items.get_by_id(item_id)
+    if row is None:
+        return {"ok": False, "message": "Inventory item not found. Refresh the dashboard."}
+    item_name = name.strip() if isinstance(name, str) else ""
+    item_category = category.strip() if isinstance(category, str) else "General"
+    item_unit = unit.strip() if isinstance(unit, str) else "units"
+    if not item_name or len(item_name) > 100:
+        return {"ok": False, "message": "Enter an item name up to 100 characters."}
+    try:
+        qty, reorder, cost = float(quantity), float(reorder_level), float(unit_cost)
+    except (TypeError, ValueError):
+        return {"ok": False, "message": "Enter valid inventory numbers."}
+    if not all(math.isfinite(value) for value in (qty, reorder, cost)) or min(qty, reorder, cost) < 0 or max(qty, reorder, cost) > 1_000_000:
+        return {"ok": False, "message": "Inventory values must be positive and under 1,000,000."}
+    row.update(
+        name=item_name,
+        category=item_category[:80] or "General",
+        quantity=qty,
+        unit=item_unit[:40] or "units",
+        reorder_level=reorder,
+        unit_cost=round(cost, 2),
+        updated_at=datetime.now(),
+    )
+    return {"ok": True, "message": "Inventory item updated."}
+
+
+@anvil.server.callable(require_user=True)
 def adjust_inventory(item_id: str, quantity_change: float) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager", "receptionist")):
+    if not _has_role(current, INVENTORY_ROLES):
         return {"ok": False, "message": "You do not have permission to manage inventory."}
     try:
         change = float(quantity_change)
@@ -761,8 +967,8 @@ def _apply_inventory_change(item_id: str, change: float) -> dict[str, Any]:
 @anvil.server.callable(require_user=True)
 def add_payroll_record(employee_email: str, period_start: date, hours: float) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager")):
-        return {"ok": False, "message": "Only owners and managers can create payroll records."}
+    if not _has_role(current, MANAGER_ROLES):
+        return {"ok": False, "message": "Only admins, owners, and managers can create payroll records."}
     if isinstance(period_start, datetime):
         period_start = period_start.date()
     if not isinstance(period_start, date) or period_start > date.today():
@@ -795,8 +1001,8 @@ def add_payroll_record(employee_email: str, period_start: date, hours: float) ->
 @anvil.server.callable(require_user=True)
 def update_payroll_status(record_id: str, status: str) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager")):
-        return {"ok": False, "message": "Only owners and managers can update payroll."}
+    if not _has_role(current, MANAGER_ROLES):
+        return {"ok": False, "message": "Only admins, owners, and managers can update payroll."}
     if status not in ("draft", "paid"):
         return {"ok": False, "message": "Choose draft or paid."}
     if not isinstance(record_id, str) or not record_id:
@@ -817,8 +1023,8 @@ def add_service(
     mode: str,
 ) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager")):
-        return {"ok": False, "message": "Only owners and managers can manage services."}
+    if not _has_role(current, MANAGER_ROLES):
+        return {"ok": False, "message": "Only admins, owners, and managers can manage services."}
     service_name = name.strip() if isinstance(name, str) else ""
     details = description.strip() if isinstance(description, str) else ""
     try:
@@ -845,14 +1051,59 @@ def add_service(
 
 
 @anvil.server.callable(require_user=True)
+def update_service(
+    service_id: str,
+    name: str,
+    description: str,
+    duration_minutes: int,
+    price: float,
+    mode: str,
+    active: bool,
+) -> dict[str, Any]:
+    current = _profile()
+    if not _has_role(current, MANAGER_ROLES):
+        return {"ok": False, "message": "Only admins, owners, and managers can manage services."}
+    if not isinstance(service_id, str) or not service_id:
+        return {"ok": False, "message": "Choose a service to edit."}
+    row = app_tables.services.get_by_id(service_id)
+    if row is None:
+        return {"ok": False, "message": "Service not found. Refresh the dashboard."}
+    service_name = name.strip() if isinstance(name, str) else ""
+    details = description.strip() if isinstance(description, str) else ""
+    try:
+        duration = int(duration_minutes)
+        amount = float(price)
+    except (TypeError, ValueError):
+        return {"ok": False, "message": "Enter a valid duration and price."}
+    if not service_name or len(service_name) > 100:
+        return {"ok": False, "message": "Enter a service name up to 100 characters."}
+    if duration_minutes != duration or duration not in (30, 60, 90, 120) or not math.isfinite(amount) or amount <= 0 or amount > 10000:
+        return {"ok": False, "message": "Choose a supported duration and a price between $0 and $10,000."}
+    if mode not in ("Both", IN_CALL, OUT_CALL):
+        return {"ok": False, "message": "Choose In-Call, Out-Call, or Both."}
+    if not isinstance(active, bool):
+        return {"ok": False, "message": "Choose whether the service is available for booking."}
+    modes = [IN_CALL, OUT_CALL] if mode == "Both" else [mode]
+    row.update(
+        name=service_name,
+        description=details[:500],
+        duration_minutes=duration,
+        price=round(amount, 2),
+        modes=modes,
+        active=active,
+    )
+    return {"ok": True, "message": "Service updated."}
+
+
+@anvil.server.callable(require_user=True)
 def save_therapist_profile(
     employee_email: str,
     bio: str,
     specialties_text: str,
 ) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner",)):
-        return {"ok": False, "message": "Only an owner can publish therapist profiles."}
+    if not _has_role(current, ADMIN_ROLES):
+        return {"ok": False, "message": "Only an admin or owner can publish therapist profiles."}
     employee_email = employee_email.strip().lower() if isinstance(employee_email, str) else ""
     member = app_tables.users.get(email=employee_email)
     if member is None or not member.get("enabled", True) or member.get("role") != "therapist":
@@ -956,12 +1207,13 @@ def submit_client_rating(
 
 
 @anvil.server.callable(require_user=True)
-def update_client_notes(email: str, notes: str) -> dict[str, Any]:
+def update_client_profile(email: str, full_name: str, phone: str, notes: str) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager")):
-        return {"ok": False, "message": "Only owners and managers can update CRM notes."}
+    if not _has_role(current, MANAGER_ROLES):
+        return {"ok": False, "message": "Only admins, owners, and managers can update CRM profiles."}
     client_email = email.strip().lower() if isinstance(email, str) else ""
     row = app_tables.crm_clients.get(email=client_email) if client_email else None
+    booking = None
     if row is None:
         booking = next(
             (item for item in app_tables.bookings.search() if str(item["customer_email"] or "").lower() == client_email),
@@ -969,20 +1221,26 @@ def update_client_notes(email: str, notes: str) -> dict[str, Any]:
         )
         if booking is None:
             return {"ok": False, "message": "Choose a client from the CRM list."}
+    name = full_name.strip() if isinstance(full_name, str) else ""
+    client_phone = phone.strip() if isinstance(phone, str) else ""
     note = notes.strip() if isinstance(notes, str) else ""
+    if not name or len(name) > 120:
+        return {"ok": False, "message": "Enter a client name up to 120 characters."}
+    if len(client_phone) > 40:
+        return {"ok": False, "message": "Keep the phone number under 40 characters."}
     if len(note) > 1200:
         return {"ok": False, "message": "Keep CRM notes under 1,200 characters."}
     if row is None:
         app_tables.crm_clients.add_row(
             email=client_email,
-            full_name=booking["customer_name"],
-            phone=booking["customer_phone"],
+            full_name=name,
+            phone=client_phone,
             notes=note,
             updated_at=datetime.now(),
         )
     else:
-        row.update(notes=note, updated_at=datetime.now())
-    return {"ok": True, "message": "CRM notes saved."}
+        row.update(full_name=name, phone=client_phone, notes=note, updated_at=datetime.now())
+    return {"ok": True, "message": "CRM profile saved."}
 
 
 @anvil.server.callable(require_user=True)
@@ -994,7 +1252,7 @@ def add_bar_product(
     reorder_level: float,
 ) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager", "receptionist")):
+    if not _has_role(current, INVENTORY_ROLES):
         return {"ok": False, "message": "You do not have permission to manage the refreshment bar."}
     item_name = name.strip() if isinstance(name, str) else ""
     item_category = category.strip() if isinstance(category, str) else "Refreshments"
@@ -1023,9 +1281,49 @@ def add_bar_product(
 
 
 @anvil.server.callable(require_user=True)
+def update_bar_product(
+    product_id: str,
+    name: str,
+    category: str,
+    price: float,
+    quantity: float,
+    reorder_level: float,
+    active: bool,
+) -> dict[str, Any]:
+    current = _profile()
+    if not _has_role(current, INVENTORY_ROLES):
+        return {"ok": False, "message": "You do not have permission to manage the refreshment bar."}
+    if not isinstance(product_id, str) or not product_id:
+        return {"ok": False, "message": "Choose a refreshment to edit."}
+    product = app_tables.bar_products.get_by_id(product_id)
+    if product is None:
+        return {"ok": False, "message": "Refreshment not found. Refresh the dashboard."}
+    item_name = name.strip() if isinstance(name, str) else ""
+    item_category = category.strip() if isinstance(category, str) else "Refreshments"
+    try:
+        amount, stock, reorder = float(price), float(quantity), float(reorder_level)
+    except (TypeError, ValueError):
+        return {"ok": False, "message": "Enter valid price and stock values."}
+    if not item_name or len(item_name) > 100:
+        return {"ok": False, "message": "Enter a product name up to 100 characters."}
+    if not isinstance(active, bool) or not all(math.isfinite(value) for value in (amount, stock, reorder)) or amount <= 0 or stock < 0 or reorder < 0 or max(amount, stock, reorder) > 1_000_000:
+        return {"ok": False, "message": "Price must be positive and stock values cannot be negative."}
+    product.update(
+        name=item_name,
+        category=item_category[:80] or "Refreshments",
+        price=round(amount, 2),
+        quantity=stock,
+        reorder_level=reorder,
+        active=active,
+        updated_at=datetime.now(),
+    )
+    return {"ok": True, "message": "Refreshment updated."}
+
+
+@anvil.server.callable(require_user=True)
 def record_bar_sale(product_id: str, quantity: float, customer_email: str = "") -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager", "receptionist")):
+    if not _has_role(current, INVENTORY_ROLES):
         return {"ok": False, "message": "You do not have permission to record bar sales."}
     try:
         units = float(quantity)
@@ -1071,7 +1369,7 @@ def _complete_bar_sale(
 @anvil.server.callable(require_user=True)
 def restock_bar_product(product_id: str, quantity: float) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager", "receptionist")):
+    if not _has_role(current, INVENTORY_ROLES):
         return {"ok": False, "message": "You do not have permission to manage the refreshment bar."}
     try:
         amount = float(quantity)
@@ -1123,8 +1421,8 @@ def _sales_summary(start_date: date, end_date: date) -> dict[str, Any]:
 @anvil.server.callable(require_user=True)
 def get_sales_summary(start_date: date, end_date: date) -> dict[str, Any]:
     current = _profile()
-    if not _has_role(current, ("owner", "manager")):
-        return {"ok": False, "message": "Only owners and managers can view sales reports."}
+    if not _has_role(current, MANAGER_ROLES):
+        return {"ok": False, "message": "Only admins, owners, and managers can view sales reports."}
     if isinstance(start_date, datetime):
         start_date = start_date.date()
     if isinstance(end_date, datetime):

@@ -7,41 +7,56 @@
     <main class="wellness-home">
       <section class="wellness-hero">
         <div class="hero-copy">
-          <p class="eyebrow">A slower kind of care</p>
-          <h1>Make room to<br /><em>feel like yourself.</em></h1>
-          <p class="hero-lede">Thoughtful massage, tailored to the way you live. Settle into our quiet studio or let us bring the calm to you.</p>
+          <anvil-component type="Label" name="hero_eyebrow" prop:role="eyebrow"></anvil-component>
+          <h1><anvil-component type="Label" name="hero_title" prop:role="hero-title-label"></anvil-component></h1>
+          <anvil-component type="Label" name="hero_lede" prop:role="hero-lede"></anvil-component>
           <a href="#booking" class="hero-cta">Find your session <span aria-hidden="true">↗</span></a>
-          <div class="hero-note"><span class="note-mark">✳</span><span>Unhurried care. Experienced hands. Your pace.</span></div>
+          <div class="hero-note">
+            <span class="note-mark">✳</span><anvil-component type="Label" name="hero_note" prop:role="hero-note-text"></anvil-component>
+          </div>
         </div>
         <div aria-label="A calm, sunlit massage room" class="hero-art">
           <div class="hero-sun"></div>
-          <div class="hero-arch"><div class="hero-plant plant-one"></div><div class="hero-plant plant-two"></div><div class="hero-vase"></div></div>
-          <div class="hero-art-caption"><span>SABAI SABAI STUDIO</span><span>01 / 02</span></div>
+          <div class="hero-arch">
+            <div class="hero-plant plant-one"></div>
+            <div class="hero-plant plant-two"></div>
+            <div class="hero-vase"></div>
+          </div>
+          <div class="hero-art-caption">
+            <span>SABAI SABAI STUDIO</span><span>01 / 02</span>
+          </div>
         </div>
         <div class="hero-index">01 <span>—</span> CARE THAT MEETS YOU HERE</div>
       </section>
     
       <section class="intro-strip">
-        <div class="intro-label">THE SABAI SABAI WAY</div>
-        <p>Better days begin with a little space to breathe. We make every session personal, grounded, and easy to fit into real life.</p>
-        <div class="intro-stamp"><span>✳</span><small>WELLNESS<br />WITH INTENTION</small></div>
+        <anvil-component type="Label" name="intro_heading" prop:role="intro-label"></anvil-component>
+        <anvil-component type="Label" name="intro_copy" prop:role="intro-copy"></anvil-component>
+        <div class="intro-stamp">
+          <span>✳</span><small>WELLNESS<br />WITH INTENTION</small>
+        </div>
       </section>
     
       <section id="services" class="service-section">
         <div class="section-heading">
-          <div><p class="eyebrow">Choose what you need</p><h2>Care, at your pace.</h2></div>
-          <p>Every session is shaped around you. Start with a favorite or let us help you find the right fit.</p>
+          <div>
+            <anvil-component type="Label" name="services_eyebrow" prop:role="eyebrow"></anvil-component>
+            <h2><anvil-component type="Label" name="services_title" prop:role="section-title-label"></anvil-component></h2>
+          </div>
+          <anvil-component type="Label" name="services_description" prop:role="section-description-label"></anvil-component>
         </div>
         <anvil-component type="RepeatingPanel" name="services_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.ServiceCard" prop:role="service-grid"></anvil-component>
         <div class="location-pair">
           <div class="location-card studio-location">
-            <span class="location-number">01 / IN-CALL</span><h3>Come in and exhale.</h3>
-            <p>Unplug in our welcoming treatment room. Your session, your quiet, your time.</p>
+            <span class="location-number">01 / IN-CALL</span>
+            <h3><anvil-component type="Label" name="incall_title" prop:role="location-title-label"></anvil-component></h3>
+            <anvil-component type="Label" name="incall_description" prop:role="location-description-label"></anvil-component>
             <span class="location-foot">STUDIO SESSIONS <b>↗</b></span>
           </div>
           <div class="location-card mobile-location">
-            <span class="location-number">02 / OUT-CALL</span><h3>We’ll meet you there.</h3>
-            <p>Enjoy the same considered care in your home, hotel, or private space.</p>
+            <span class="location-number">02 / OUT-CALL</span>
+            <h3><anvil-component type="Label" name="outcall_title" prop:role="location-title-label"></anvil-component></h3>
+            <anvil-component type="Label" name="outcall_description" prop:role="location-description-label"></anvil-component>
             <span class="location-foot">MOBILE SESSIONS <b>↗</b></span>
           </div>
         </div>
@@ -49,78 +64,135 @@
     
       <section class="therapist-section">
         <div class="section-heading">
-          <div><p class="eyebrow">Meet your practitioners</p><h2>Find your therapist.</h2></div>
-          <p>Choose a practitioner who fits your needs. Online appointments are available with published therapist profiles.</p>
+          <div>
+            <anvil-component type="Label" name="therapists_eyebrow" prop:role="eyebrow"></anvil-component>
+            <h2><anvil-component type="Label" name="therapists_title" prop:role="section-title-label"></anvil-component></h2>
+          </div>
+          <anvil-component type="Label" name="therapists_description" prop:role="section-description-label"></anvil-component>
         </div>
         <anvil-component type="RepeatingPanel" name="therapists_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.TherapistCard" prop:role="therapist-grid"></anvil-component>
         <anvil-component type="Label" name="therapist_empty_label" prop:text="Online therapist profiles will appear here soon. Please contact the studio to book." prop:role="empty-message"></anvil-component>
       </section>
-
+    
       <section id="booking" class="booking-section">
         <div class="booking-aside">
-          <p class="eyebrow">Your time starts here</p>
-          <h2>Book a moment<br />for yourself.</h2>
-          <p>Choose a treatment, where you’d like it, and a time that works. We’ll follow up to confirm your request.</p>
+          <anvil-component type="Label" name="booking_eyebrow" prop:role="eyebrow"></anvil-component>
+          <h2><anvil-component type="Label" name="booking_title" prop:role="booking-title-label"></anvil-component></h2>
+          <anvil-component type="Label" name="booking_description" prop:role="booking-description-label"></anvil-component>
           <div class="booking-aside-rule"></div>
-          <p class="booking-aside-small"><b>In-Call</b> at the Sabai Sabai studio<br /><b>Out-Call</b> at your home or hotel<br /><span>Out-Call sessions include a $25 travel fee.</span></p>
+          <div class="booking-aside-small"><b>In-Call</b> at the Sabai Sabai studio<br /><b>Out-Call</b> at your home or hotel<br /><anvil-component type="Label" name="travel_fee_note" prop:role="travel-fee-note"></anvil-component></div>
         </div>
         <div class="booking-card">
-          <div class="booking-card-heading"><span>01 — 04</span><span>SESSION REQUEST</span></div>
+          <div class="booking-card-heading">
+            <span>01 — 04</span><span>SESSION REQUEST</span>
+          </div>
           <div class="booking-fields">
-            <div class="field-block"><label>Choose your treatment</label><anvil-component type="DropDown" name="service_dropdown" prop:placeholder="Select a service"></anvil-component></div>
-            <div class="field-block"><label>Choose your therapist</label><anvil-component type="DropDown" name="therapist_dropdown" prop:placeholder="Select a therapist"></anvil-component></div>
-            <div class="field-block"><label>Where would you like us?</label><anvil-component type="DropDown" name="mode_dropdown" prop:placeholder="Choose a location"></anvil-component></div>
-            <div class="field-block"><label>Preferred date</label><anvil-component type="DatePicker" name="booking_date" prop:format="MMM d, yyyy"></anvil-component></div>
-            <div class="field-block"><label>Available time</label><anvil-component type="DropDown" name="time_dropdown" prop:placeholder="Choose a time"></anvil-component></div>
-            <div class="field-block"><label>Your name</label><anvil-component type="TextBox" name="customer_name" prop:placeholder="First and last name"></anvil-component></div>
-            <div class="field-block"><label>Email address</label><anvil-component type="TextBox" name="customer_email" prop:type="email" prop:placeholder="you@example.com"></anvil-component></div>
-            <div class="field-block"><label>Phone number</label><anvil-component type="TextBox" name="customer_phone" prop:type="tel" prop:placeholder="(555) 000-0000"></anvil-component></div>
-            <div class="field-block"><label>Service address <span>REQUIRED FOR OUT-CALL</span></label><anvil-component type="TextBox" name="customer_address" prop:placeholder="Street, city, ZIP"></anvil-component></div>
-            <div class="field-block field-notes"><label>Anything we should know? <span>OPTIONAL</span></label><anvil-component type="TextBox" name="booking_notes" prop:placeholder="Share a focus area or a little context for your therapist."></anvil-component></div>
+            <div class="field-block">
+              <label>Choose your treatment</label><anvil-component type="DropDown" name="service_dropdown" prop:placeholder="Select a service"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Choose your therapist</label><anvil-component type="DropDown" name="therapist_dropdown" prop:placeholder="Select a therapist"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Where would you like us?</label><anvil-component type="DropDown" name="mode_dropdown" prop:placeholder="Choose a location"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Preferred date</label><anvil-component type="DatePicker" name="booking_date" prop:format="MMM d, yyyy"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Available time</label><anvil-component type="DropDown" name="time_dropdown" prop:placeholder="Choose a time"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Your name</label><anvil-component type="TextBox" name="customer_name" prop:placeholder="First and last name"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Email address</label><anvil-component type="TextBox" name="customer_email" prop:type="email" prop:placeholder="you@example.com"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Phone number</label><anvil-component type="TextBox" name="customer_phone" prop:type="tel" prop:placeholder="(555) 000-0000"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Service address <span>REQUIRED FOR OUT-CALL</span></label><anvil-component type="TextBox" name="customer_address" prop:placeholder="Street, city, ZIP"></anvil-component>
+            </div>
+            <div class="field-block field-notes">
+              <label>Anything we should know? <span>OPTIONAL</span></label><anvil-component type="TextBox" name="booking_notes" prop:placeholder="Share a focus area or a little context for your therapist."></anvil-component>
+            </div>
           </div>
-          <div class="booking-submit-row"><anvil-component type="Button" name="submit_booking_button" prop:text="Request this session" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="booking_feedback" prop:role="booking-feedback"></anvil-component></div>
-          <p class="booking-privacy">No payment is taken online. Your appointment is confirmed by our team.</p>
-        </div>
-      </section>
-
-      <section class="client-forms-section">
-        <div class="section-heading">
-          <div><p class="eyebrow">Prepare for your visit</p><h2>Private consultation.</h2></div>
-          <p>Use the private booking reference shown after you request a session. Only your studio manager and assigned therapist can review these answers.</p>
-        </div>
-        <div class="client-form-card">
-          <div class="client-form-grid">
-            <div class="field-block"><label>Private booking reference</label><anvil-component type="TextBox" name="consultation_reference" prop:placeholder="Paste your booking reference"></anvil-component></div>
-            <div class="field-block"><label>Pressure preference</label><anvil-component type="DropDown" name="consultation_pressure"></anvil-component></div>
-            <div class="field-block"><label>What would you like from your session?</label><anvil-component type="TextArea" name="consultation_goals" prop:placeholder="Your goals or expectations"></anvil-component></div>
-            <div class="field-block"><label>Areas to focus on or avoid</label><anvil-component type="TextArea" name="consultation_focus" prop:placeholder="Focus areas and areas to avoid"></anvil-component></div>
-            <div class="field-block"><label>Allergies or sensitivities</label><anvil-component type="TextArea" name="consultation_allergies" prop:placeholder="Include product or fragrance sensitivities"></anvil-component></div>
-            <div class="field-block"><label>Health information relevant to massage</label><anvil-component type="TextArea" name="consultation_health_notes" prop:placeholder="Share only information relevant to your session"></anvil-component></div>
+          <div class="booking-submit-row">
+            <anvil-component type="Button" name="submit_booking_button" prop:text="Request this session" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="booking_feedback" prop:role="booking-feedback"></anvil-component>
           </div>
-          <anvil-component type="CheckBox" name="consultation_consent" prop:text="I consent to my therapist reviewing this information for my session."></anvil-component>
-          <div class="booking-submit-row"><anvil-component type="Button" name="submit_consultation_button" prop:text="Save private consultation" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="consultation_feedback" prop:role="booking-feedback"></anvil-component></div>
-        </div>
-      </section>
-
-      <section class="client-forms-section rating-section">
-        <div class="section-heading">
-          <div><p class="eyebrow">After your session</p><h2>Share a rating.</h2></div>
-          <p>Ratings are accepted after the studio marks your session complete.</p>
-        </div>
-        <div class="client-form-card">
-          <div class="client-form-grid">
-            <div class="field-block"><label>Private booking reference</label><anvil-component type="TextBox" name="rating_reference" prop:placeholder="Paste your booking reference"></anvil-component></div>
-            <div class="field-block"><label>Your rating</label><anvil-component type="DropDown" name="rating_score"></anvil-component></div>
-            <div class="field-block rating-comment"><label>Comment (optional)</label><anvil-component type="TextArea" name="rating_comment" prop:placeholder="Tell us about your experience"></anvil-component></div>
-          </div>
-          <div class="booking-submit-row"><anvil-component type="Button" name="submit_rating_button" prop:text="Send rating" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="rating_feedback" prop:role="booking-feedback"></anvil-component></div>
+          <anvil-component type="Label" name="booking_notice" prop:role="booking-privacy"></anvil-component>
         </div>
       </section>
     
-      <footer class="wellness-footer"><span>SABAI SABAI THAI MASSAGE &amp; SPA</span><span>CARE THAT MEETS YOU HERE</span><a href="#services">Explore services ↑</a></footer>
+      <section class="client-forms-section">
+        <div class="section-heading">
+          <div>
+            <anvil-component type="Label" name="consultation_eyebrow" prop:role="eyebrow"></anvil-component>
+            <h2><anvil-component type="Label" name="consultation_title" prop:role="section-title-label"></anvil-component></h2>
+          </div>
+          <anvil-component type="Label" name="consultation_description" prop:role="section-description-label"></anvil-component>
+        </div>
+        <div class="client-form-card">
+          <div class="client-form-grid">
+            <div class="field-block">
+              <label>Private booking reference</label><anvil-component type="TextBox" name="consultation_reference" prop:placeholder="Paste your booking reference"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Pressure preference</label><anvil-component type="DropDown" name="consultation_pressure"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>What would you like from your session?</label><anvil-component type="TextArea" name="consultation_goals" prop:placeholder="Your goals or expectations"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Areas to focus on or avoid</label><anvil-component type="TextArea" name="consultation_focus" prop:placeholder="Focus areas and areas to avoid"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Allergies or sensitivities</label><anvil-component type="TextArea" name="consultation_allergies" prop:placeholder="Include product or fragrance sensitivities"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Health information relevant to massage</label><anvil-component type="TextArea" name="consultation_health_notes" prop:placeholder="Share only information relevant to your session"></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="CheckBox" name="consultation_consent" prop:text="I consent to my therapist reviewing this information for my session."></anvil-component>
+          <div class="booking-submit-row">
+            <anvil-component type="Button" name="submit_consultation_button" prop:text="Save private consultation" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="consultation_feedback" prop:role="booking-feedback"></anvil-component>
+          </div>
+        </div>
+      </section>
+    
+      <section class="client-forms-section rating-section">
+        <div class="section-heading">
+          <div>
+            <anvil-component type="Label" name="rating_eyebrow" prop:role="eyebrow"></anvil-component>
+            <h2><anvil-component type="Label" name="rating_title" prop:role="section-title-label"></anvil-component></h2>
+          </div>
+          <anvil-component type="Label" name="rating_description" prop:role="section-description-label"></anvil-component>
+        </div>
+        <div class="client-form-card">
+          <div class="client-form-grid">
+            <div class="field-block">
+              <label>Private booking reference</label><anvil-component type="TextBox" name="rating_reference" prop:placeholder="Paste your booking reference"></anvil-component>
+            </div>
+            <div class="field-block">
+              <label>Your rating</label><anvil-component type="DropDown" name="rating_score"></anvil-component>
+            </div>
+            <div class="field-block rating-comment">
+              <label>Comment (optional)</label><anvil-component type="TextArea" name="rating_comment" prop:placeholder="Tell us about your experience"></anvil-component>
+            </div>
+          </div>
+          <div class="booking-submit-row">
+            <anvil-component type="Button" name="submit_rating_button" prop:text="Send rating" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="rating_feedback" prop:role="booking-feedback"></anvil-component>
+          </div>
+        </div>
+      </section>
+    
+      <footer class="wellness-footer">
+        <anvil-component type="Label" name="footer_brand" prop:role="footer-brand-label"></anvil-component><anvil-component type="Label" name="footer_tagline" prop:role="footer-tagline-label"></anvil-component><anvil-component type="Label" name="footer_contact" prop:role="footer-contact-label"></anvil-component><a href="#services">Explore services ↑</a>
+      </footer>
     </main>
   </anvil-block>
   <anvil-block slot="title">
-    <anvil-component type="Label" name="brand_title" prop:role="brand-title" prop:text="SABAI SABAI THAI MASSAGE & SPA"></anvil-component>
+    <div class="brand-lockup"><anvil-component type="Image" name="site_logo_image" prop:role="brand-logo"></anvil-component><anvil-component type="Label" name="brand_title" prop:role="brand-title"></anvil-component></div>
   </anvil-block>
 </anvil-form>

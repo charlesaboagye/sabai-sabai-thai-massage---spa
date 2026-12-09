@@ -9,6 +9,44 @@ from ._anvil_designer import PublicHomeTemplate
 class PublicHome(PublicHomeTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
+        site = anvil.server.call("get_public_site_settings")
+        settings = site["settings"]
+        self.site_settings = settings
+        self.brand_title.text = settings["brand_title"]
+        self.hero_eyebrow.text = settings["hero_eyebrow"]
+        self.hero_title.text = settings["hero_title"]
+        self.hero_lede.text = settings["hero_lede"]
+        self.hero_note.text = settings["hero_note"]
+        self.intro_heading.text = settings["intro_heading"]
+        self.intro_copy.text = settings["intro_copy"]
+        self.services_eyebrow.text = settings["services_eyebrow"]
+        self.services_title.text = settings["services_title"]
+        self.services_description.text = settings["services_description"]
+        self.incall_title.text = settings["incall_title"]
+        self.incall_description.text = settings["incall_description"]
+        self.outcall_title.text = settings["outcall_title"]
+        self.outcall_description.text = settings["outcall_description"]
+        self.therapists_eyebrow.text = settings["therapists_eyebrow"]
+        self.therapists_title.text = settings["therapists_title"]
+        self.therapists_description.text = settings["therapists_description"]
+        self.booking_eyebrow.text = settings["booking_eyebrow"]
+        self.booking_title.text = settings["booking_title"]
+        self.booking_description.text = settings["booking_description"]
+        self.travel_fee_note.text = "Out-Call sessions include a ${:,.2f} travel fee.".format(settings["travel_fee"])
+        self.booking_notice.text = settings["booking_notice"]
+        self.consultation_eyebrow.text = settings["consultation_eyebrow"]
+        self.consultation_title.text = settings["consultation_title"]
+        self.consultation_description.text = settings["consultation_description"]
+        self.rating_eyebrow.text = settings["rating_eyebrow"]
+        self.rating_title.text = settings["rating_title"]
+        self.rating_description.text = settings["rating_description"]
+        self.footer_brand.text = settings["brand_title"]
+        self.footer_tagline.text = settings["footer_tagline"]
+        self.footer_contact.text = " · ".join(
+            value for value in (settings["contact_phone"], settings["contact_email"], settings["contact_address"])
+            if value
+        )
+        self.site_logo_image.source = site["logo"] or "_/theme/SABAI SABAI LOGO.jpg"
         self.services = anvil.server.call("get_public_services")
         self.therapists = anvil.server.call("get_public_therapists")
         self.services_panel.items = self.services
@@ -29,7 +67,7 @@ class PublicHome(PublicHomeTemplate):
         self._update_mode_options()
         self.booking_date.date = date.today() + timedelta(days=1)
         self.booking_date.min_date = date.today() + timedelta(days=1)
-        self.booking_date.max_date = date.today() + timedelta(days=90)
+        self.booking_date.max_date = date.today() + timedelta(days=settings["advance_days"])
         self.time_dropdown.items = []
         self.consultation_pressure.items = [
             ("Light", "Light"),
@@ -59,8 +97,8 @@ class PublicHome(PublicHomeTemplate):
         service = next((item for item in self.services if item["id"] == service_id), None)
         modes = service["modes"] if service else []
         labels = {
-            "In-Call": "In-Call · Sabai Sabai studio",
-            "Out-Call": "Out-Call · Your location (+$25 travel)",
+            "In-Call": "In-Call · {} studio".format(self.site_settings["brand_title"]),
+            "Out-Call": "Out-Call · Your location (+${:,.2f} travel)".format(self.site_settings["travel_fee"]),
         }
         self.mode_dropdown.items = [(labels[mode], mode) for mode in modes if mode in labels]
         if modes:

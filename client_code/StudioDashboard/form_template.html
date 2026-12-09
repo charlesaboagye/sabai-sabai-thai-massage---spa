@@ -22,6 +22,7 @@
         <anvil-component type="Button" name="ratings_tab" prop:text="Ratings" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="sales_tab" prop:text="Sales" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="bar_tab" prop:text="Refreshment bar" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="website_tab" prop:text="Website" prop:role="dashboard-tab"></anvil-component>
       </div>
       <anvil-component type="Label" name="dashboard_feedback" prop:role="dashboard-feedback"></anvil-component>
     
@@ -44,8 +45,8 @@
       </anvil-component>
     
       <anvil-component type="ColumnPanel" name="team_panel" prop:role="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">PEOPLE &amp; ACCESS</p><h2>Team and roles</h2></div><p>Set up accounts in the Users service, then assign their studio role and hourly rate here.</p></div>
-        <div class="role-guide"><b>Owner</b> full control <span>·</span> <b>Manager</b> operations and payroll <span>·</span> <b>Therapist</b> bookings <span>·</span> <b>Receptionist</b> bookings and stock</div>
+        <div class="panel-heading"><div><p class="eyebrow">PEOPLE &amp; ACCESS</p><h2>Team and roles</h2></div><p>Create staff accounts in the Users service, then choose Admin here to give someone full website and studio editing access.</p></div>
+        <div class="role-guide"><b>Admin / Owner</b> full website and studio control <span>·</span> <b>Manager</b> operations and payroll <span>·</span> <b>Therapist</b> assigned bookings <span>·</span> <b>Receptionist</b> bookings and stock</div>
         <anvil-component type="RepeatingPanel" name="staff_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.StaffRow" prop:role="record-list"></anvil-component>
         <anvil-component type="Label" name="staff_empty_label" prop:text="No team accounts are available." prop:role="empty-message"></anvil-component>
       </anvil-component>
@@ -65,6 +66,7 @@
     
       <anvil-component type="ColumnPanel" name="inventory_panel" prop:role="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">SUPPLIES &amp; STOCK</p><h2>Inventory</h2></div><p>Track treatment-room essentials and flag supplies that need a restock.</p></div>
+        <div class="field-block editor-select"><label>Edit an existing item</label><anvil-component type="DropDown" name="inventory_edit_dropdown" prop:placeholder="Choose an item to edit"></anvil-component></div>
         <div class="inventory-form">
           <div class="field-block"><label>Item</label><anvil-component type="TextBox" name="inventory_name" prop:placeholder="Massage oil"></anvil-component></div>
           <div class="field-block"><label>Category</label><anvil-component type="TextBox" name="inventory_category" prop:placeholder="Treatment supplies"></anvil-component></div>
@@ -73,6 +75,7 @@
           <div class="field-block"><label>Reorder at</label><anvil-component type="TextBox" name="inventory_reorder" prop:type="number" prop:placeholder="3"></anvil-component></div>
           <div class="field-block"><label>Unit cost ($)</label><anvil-component type="TextBox" name="inventory_cost" prop:type="number" prop:placeholder="18"></anvil-component></div>
           <anvil-component type="Button" name="add_inventory_button" prop:text="Add item" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_inventory_item_button" prop:text="Save item changes" prop:role="secondary-button"></anvil-component>
         </div>
         <anvil-component type="RepeatingPanel" name="inventory_items_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.InventoryRow" prop:role="record-list"></anvil-component>
         <anvil-component type="Label" name="inventory_empty_label" prop:text="Your inventory is clear. Add your first item above." prop:role="empty-message"></anvil-component>
@@ -80,13 +83,16 @@
     
       <anvil-component type="ColumnPanel" name="services_panel" prop:role="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">BOOKABLE MENU</p><h2>Massage services</h2></div><p>Keep the service options, session lengths, and pricing up to date.</p></div>
+        <div class="field-block editor-select"><label>Edit an existing service</label><anvil-component type="DropDown" name="service_edit_dropdown" prop:placeholder="Choose a service to edit"></anvil-component></div>
         <div class="service-admin-form">
           <div class="field-block"><label>Service name</label><anvil-component type="TextBox" name="service_name_input" prop:placeholder="Restorative massage"></anvil-component></div>
           <div class="field-block"><label>Duration</label><anvil-component type="DropDown" name="service_duration_input"></anvil-component></div>
           <div class="field-block"><label>Price ($)</label><anvil-component type="TextBox" name="service_price_input" prop:type="number" prop:placeholder="95"></anvil-component></div>
           <div class="field-block"><label>Service mode</label><anvil-component type="DropDown" name="service_mode_input"></anvil-component></div>
           <div class="field-block service-description-field"><label>Description</label><anvil-component type="TextBox" name="service_description_input" prop:placeholder="A short description for clients"></anvil-component></div>
+          <anvil-component type="CheckBox" name="service_active_input" prop:text="Available for online booking"></anvil-component>
           <anvil-component type="Button" name="add_service_button" prop:text="Add service" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_service_button" prop:text="Save service changes" prop:role="secondary-button"></anvil-component>
         </div>
         <anvil-component type="RepeatingPanel" name="service_list_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.ServiceRow" prop:role="record-list"></anvil-component>
       </anvil-component>
@@ -109,8 +115,10 @@
         <anvil-component type="Label" name="crm_empty_label" prop:text="Client profiles appear after someone requests a booking." prop:role="empty-message"></anvil-component>
         <div class="crm-note-form">
           <div class="field-block"><label>Client</label><anvil-component type="DropDown" name="crm_client_dropdown"></anvil-component></div>
+          <div class="field-block"><label>Client name</label><anvil-component type="TextBox" name="crm_name_input"></anvil-component></div>
+          <div class="field-block"><label>Phone</label><anvil-component type="TextBox" name="crm_phone_input" prop:type="tel"></anvil-component></div>
           <div class="field-block"><label>Private CRM notes</label><anvil-component type="TextArea" name="crm_notes_input" prop:placeholder="Service preferences or follow-up notes"></anvil-component></div>
-          <anvil-component type="Button" name="save_crm_notes_button" prop:text="Save CRM notes" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_crm_notes_button" prop:text="Save client profile" prop:role="primary-action"></anvil-component>
         </div>
       </anvil-component>
 
@@ -142,13 +150,16 @@
 
       <anvil-component type="ColumnPanel" name="bar_panel" prop:role="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">NON-ALCOHOLIC REFRESHMENTS</p><h2>Refreshment bar</h2></div><p>Track water, tea, and other drinks. Each recorded sale deducts stock and appears in the sales dashboard.</p></div>
+        <div class="field-block editor-select"><label>Edit an existing drink</label><anvil-component type="DropDown" name="bar_product_edit_dropdown" prop:placeholder="Choose a drink to edit"></anvil-component></div>
         <div class="bar-product-form">
           <div class="field-block"><label>Drink</label><anvil-component type="TextBox" name="bar_product_name" prop:placeholder="Sparkling water"></anvil-component></div>
           <div class="field-block"><label>Category</label><anvil-component type="TextBox" name="bar_product_category" prop:placeholder="Water, tea, juice"></anvil-component></div>
           <div class="field-block"><label>Price ($)</label><anvil-component type="TextBox" name="bar_product_price" prop:type="number" prop:placeholder="3.00"></anvil-component></div>
           <div class="field-block"><label>Starting stock</label><anvil-component type="TextBox" name="bar_product_quantity" prop:type="number" prop:placeholder="24"></anvil-component></div>
           <div class="field-block"><label>Reorder at</label><anvil-component type="TextBox" name="bar_product_reorder" prop:type="number" prop:placeholder="6"></anvil-component></div>
+          <anvil-component type="CheckBox" name="bar_product_active_input" prop:text="Available for sale"></anvil-component>
           <anvil-component type="Button" name="add_bar_product_button" prop:text="Add drink" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_bar_product_button" prop:text="Save drink changes" prop:role="secondary-button"></anvil-component>
         </div>
         <anvil-component type="RepeatingPanel" name="bar_products_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
         <div class="bar-sale-form">
@@ -158,6 +169,53 @@
           <anvil-component type="Button" name="record_bar_sale_button" prop:text="Record sale" prop:role="primary-action"></anvil-component>
           <anvil-component type="Button" name="restock_bar_button" prop:text="Add stock" prop:role="secondary-button"></anvil-component>
         </div>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="website_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PUBLIC SITE EDITOR</p><h2>Website settings</h2></div><p>Update the words, logo, contact details, and booking rules clients see online.</p></div>
+        <div class="website-editor-section"><h3>Brand and contact</h3><div class="website-editor-grid">
+          <div class="field-block"><label>Site name</label><anvil-component type="TextBox" name="site_brand_title"></anvil-component></div>
+          <div class="field-block"><label>Header tagline</label><anvil-component type="TextBox" name="site_subtitle"></anvil-component></div>
+          <div class="field-block"><label>Contact email</label><anvil-component type="TextBox" name="site_contact_email" prop:type="email"></anvil-component></div>
+          <div class="field-block"><label>Contact phone</label><anvil-component type="TextBox" name="site_contact_phone" prop:type="tel"></anvil-component></div>
+          <div class="field-block"><label>Studio address</label><anvil-component type="TextBox" name="site_contact_address"></anvil-component></div>
+          <div class="website-logo-field"><label>Site logo</label><anvil-component type="Image" name="site_logo_preview" prop:role="website-logo-preview"></anvil-component><anvil-component type="FileLoader" name="site_logo_loader" prop:text="Choose image" prop:role="secondary-button"></anvil-component><small>Use an image file under 5 MB.</small></div>
+        </div></div>
+        <div class="website-editor-section"><h3>Homepage content</h3><div class="website-editor-grid">
+          <div class="field-block"><label>Hero eyebrow</label><anvil-component type="TextBox" name="site_hero_eyebrow"></anvil-component></div>
+          <div class="field-block"><label>Hero heading</label><anvil-component type="TextArea" name="site_hero_title"></anvil-component></div>
+          <div class="field-block"><label>Hero introduction</label><anvil-component type="TextArea" name="site_hero_lede"></anvil-component></div>
+          <div class="field-block"><label>Hero note</label><anvil-component type="TextBox" name="site_hero_note"></anvil-component></div>
+          <div class="field-block"><label>Intro section label</label><anvil-component type="TextBox" name="site_intro_heading"></anvil-component></div>
+          <div class="field-block"><label>Intro section text</label><anvil-component type="TextArea" name="site_intro_copy"></anvil-component></div>
+          <div class="field-block"><label>Services section label</label><anvil-component type="TextBox" name="site_services_eyebrow"></anvil-component></div>
+          <div class="field-block"><label>Services heading</label><anvil-component type="TextBox" name="site_services_title"></anvil-component></div>
+          <div class="field-block"><label>Services introduction</label><anvil-component type="TextArea" name="site_services_description"></anvil-component></div>
+          <div class="field-block"><label>In-Call heading</label><anvil-component type="TextBox" name="site_incall_title"></anvil-component></div>
+          <div class="field-block"><label>In-Call description</label><anvil-component type="TextArea" name="site_incall_description"></anvil-component></div>
+          <div class="field-block"><label>Out-Call heading</label><anvil-component type="TextBox" name="site_outcall_title"></anvil-component></div>
+          <div class="field-block"><label>Out-Call description</label><anvil-component type="TextArea" name="site_outcall_description"></anvil-component></div>
+          <div class="field-block"><label>Therapist section label</label><anvil-component type="TextBox" name="site_therapists_eyebrow"></anvil-component></div>
+          <div class="field-block"><label>Therapist heading</label><anvil-component type="TextBox" name="site_therapists_title"></anvil-component></div>
+          <div class="field-block"><label>Therapist introduction</label><anvil-component type="TextArea" name="site_therapists_description"></anvil-component></div>
+          <div class="field-block"><label>Booking section label</label><anvil-component type="TextBox" name="site_booking_eyebrow"></anvil-component></div>
+          <div class="field-block"><label>Booking heading</label><anvil-component type="TextArea" name="site_booking_title"></anvil-component></div>
+          <div class="field-block"><label>Booking introduction</label><anvil-component type="TextArea" name="site_booking_description"></anvil-component></div>
+          <div class="field-block"><label>Booking confirmation note</label><anvil-component type="TextArea" name="site_booking_notice"></anvil-component></div>
+          <div class="field-block"><label>Consultation section label</label><anvil-component type="TextBox" name="site_consultation_eyebrow"></anvil-component></div>
+          <div class="field-block"><label>Consultation heading</label><anvil-component type="TextBox" name="site_consultation_title"></anvil-component></div>
+          <div class="field-block"><label>Consultation introduction</label><anvil-component type="TextArea" name="site_consultation_description"></anvil-component></div>
+          <div class="field-block"><label>Ratings section label</label><anvil-component type="TextBox" name="site_rating_eyebrow"></anvil-component></div>
+          <div class="field-block"><label>Ratings heading</label><anvil-component type="TextBox" name="site_rating_title"></anvil-component></div>
+          <div class="field-block"><label>Ratings introduction</label><anvil-component type="TextArea" name="site_rating_description"></anvil-component></div>
+          <div class="field-block"><label>Footer tagline</label><anvil-component type="TextBox" name="site_footer_tagline"></anvil-component></div>
+        </div></div>
+        <div class="website-editor-section"><h3>Online booking</h3><div class="website-editor-grid">
+          <div class="field-block"><label>Out-Call travel fee ($)</label><anvil-component type="TextBox" name="site_travel_fee" prop:type="number"></anvil-component></div>
+          <div class="field-block"><label>Bookings open this many days ahead</label><anvil-component type="TextBox" name="site_advance_days" prop:type="number"></anvil-component></div>
+          <div class="field-block field-wide"><label>Available appointment times (24-hour, comma separated)</label><anvil-component type="TextBox" name="site_booking_slots" prop:placeholder="09:00, 11:00, 13:00, 15:00, 17:00"></anvil-component></div>
+        </div></div>
+        <div class="booking-submit-row"><anvil-component type="Button" name="save_website_button" prop:text="Save website settings" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="website_feedback" prop:role="booking-feedback"></anvil-component></div>
       </anvil-component>
     </div>
   </anvil-block>

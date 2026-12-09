@@ -115,6 +115,13 @@ db_schema:
     - {name: active, type: bool}
     server: full
     title: Services
+  site_settings:
+    client: none
+    columns:
+    - {name: config, type: simpleObject}
+    - {name: logo, type: media}
+    server: full
+    title: Website Settings
   therapist_profiles:
     client: none
     columns:

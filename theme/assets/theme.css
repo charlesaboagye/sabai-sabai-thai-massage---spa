@@ -360,6 +360,7 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .header-book-link {
@@ -843,6 +844,43 @@ body {
 
 .wellness-footer a { color: var(--blank-primary-dark); text-decoration: none; }
 
+.brand-lockup { display: flex; align-items: center; gap: 9px; }
+.anvil-role-brand-logo { width: 34px; height: 34px; flex: 0 0 auto; object-fit: contain; }
+.anvil-role-brand-title { display: inline-block; }
+.anvil-role-hero-title-label,
+.anvil-role-booking-title-label { display: block; white-space: pre-line; }
+.anvil-role-hero-lede,
+.anvil-role-booking-description-label,
+.anvil-role-section-description-label,
+.anvil-role-location-description-label { display: block; }
+.anvil-role-hero-note-text { display: inline; }
+.anvil-role-intro-copy { display: block; }
+.anvil-role-section-title-label,
+.anvil-role-location-title-label { display: block; }
+.anvil-role-travel-fee-note { display: inline-block; }
+.anvil-role-footer-brand-label,
+.anvil-role-footer-tagline-label,
+.anvil-role-footer-contact-label { display: inline-block; }
+.website-editor-section { margin: 30px 0; padding: 22px; border: 1px solid var(--blank-border); background: var(--blank-surface); }
+.website-editor-section h3 { margin: 0 0 18px; color: var(--blank-primary-dark); font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 400; }
+.website-editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end; }
+.website-editor-grid .field-wide { grid-column: 1 / -1; }
+.website-logo-field { display: grid; grid-template-columns: auto 1fr; gap: 9px 14px; align-items: center; color: var(--blank-muted); font-size: 11px; }
+.website-logo-field small { grid-column: 2; }
+.anvil-role-website-logo-preview { width: 76px; height: 76px; grid-row: span 2; object-fit: contain; padding: 5px; border: 1px solid var(--blank-border); background: white; }
+.editor-select { max-width: 520px; margin-bottom: 18px; }
+.anvil-role-booking-privacy { display: block; margin: 15px 0 0; color: var(--blank-muted); font-size: 10px; line-height: 1.7; }
+.anvil-role-travel-fee-note { color: var(--blank-muted); font-size: 10px; }
+.anvil-role-footer-contact-label { color: var(--blank-muted); }
+
+@media (max-width: 620px) {
+  .website-editor-grid { grid-template-columns: 1fr; }
+  .website-editor-grid .field-wide { grid-column: auto; }
+  .website-editor-section { padding: 16px; }
+  .brand-lockup { gap: 5px; }
+  .anvil-role-brand-logo { width: 26px; height: 26px; }
+}
+
 .dashboard-shell { padding: 43px 0 40px; }
 .dashboard-welcome { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 0 30px; }
 .dashboard-welcome h1 { display: flex; align-items: baseline; gap: 7px; margin: 0; color: var(--blank-primary-dark); font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 47px); font-weight: 400; letter-spacing: -0.04em; }
@@ -918,7 +956,7 @@ body {
   .page-header { display: flex; align-items: flex-start; padding: 13px 18px; }
   .page-header > div:first-child { display: block; }
   .page-header .subtitle { display: none; }
-  .anvil-role-brand-title { display: block; max-width: 100%; font-size: clamp(16px, 4.8vw, 21px); line-height: 1.2; }
+  .anvil-role-brand-title { display: block; max-width: 100%; font-size: clamp(10px, 3.5vw, 21px); line-height: 1.2; white-space: nowrap; }
   .page-actions { flex: 1 1 100%; justify-content: flex-start; gap: 3px; margin-top: 0; }
   .page-header a { padding: 0 7px; font-size: 11px; }
   .page-main { width: calc(100% - 28px); }

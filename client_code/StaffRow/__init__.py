@@ -9,7 +9,8 @@ class StaffRow(StaffRowTemplate):
         self.member_name_input.text = self.item["full_name"]
         self.member_rate_input.text = "{:.2f}".format(self.item["pay_rate"])
         self.member_role_input.items = [
-            ("Owner", "owner"),
+            ("Admin · full dashboard access", "admin"),
+            ("Owner · full dashboard access", "owner"),
             ("Manager", "manager"),
             ("Therapist", "therapist"),
             ("Receptionist", "receptionist"),

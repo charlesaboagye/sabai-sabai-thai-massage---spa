@@ -1,5 +1,9 @@
 # About This [Anvil](https://anvil.works/?utm_source=github:app_README) App
 
+## WordPress conversion
+
+The WordPress plugin, theme, installable archives, and Anvil data import instructions are in [`wordpress/README.md`](wordpress/README.md). Live Anvil records still need to be exported from the Anvil Editor before they can be imported.
+
 ### Build web apps with nothing but Python.
 
 The app in this repository is built with [Anvil](https://anvil.works?utm_source=github:app_README), the framework for building web apps with nothing but Python. You can clone this app into your own Anvil account to use and modify.

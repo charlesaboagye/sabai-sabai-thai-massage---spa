@@ -157,6 +157,9 @@ db_schema:
     title: Users
 metadata: {description: Book restorative massage and manage your wellness studio., logo_img: 'asset:SABAI SABAI LOGO.jpg', title: SABAI SABAI THAI MASSAGE & SPA}
 name: SABAI SABAI THAI MASSAGE & SPA
+native_deps:
+  head_html: |2+
+
 package_name: SABAI_SABAI_THAI_MASSAGE___SPA
 runtime_options:
   client_version: '3'

@@ -1,6 +1,7 @@
 import anvil.server
 from anvil import handle
 from ._anvil_designer import StaffRowTemplate
+import stripe.checkout
 import anvil.facebook.auth
 import anvil.google.auth, anvil.google.drive
 from anvil.google.drive import app_files

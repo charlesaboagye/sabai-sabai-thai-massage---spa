@@ -4,6 +4,9 @@ import anvil.server
 import anvil.users
 from anvil import handle, open_form
 from ._anvil_designer import StudioDashboardTemplate
+import anvil.facebook.auth
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
 
 
 class StudioDashboard(StudioDashboardTemplate):

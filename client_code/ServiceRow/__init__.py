@@ -1,4 +1,7 @@
 from ._anvil_designer import ServiceRowTemplate
+import anvil.facebook.auth
+import anvil.google.auth, anvil.google.drive
+from anvil.google.drive import app_files
 
 
 class ServiceRow(ServiceRowTemplate):

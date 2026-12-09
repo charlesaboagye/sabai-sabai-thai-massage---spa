@@ -1,6 +1,6 @@
 <anvil-form container="ColumnPanel" prop:role="therapist-card">
   <p class="eyebrow">SABAI SABAI PRACTITIONER</p>
-  <anvil-component type="Label" name="therapist_name" bind:text="self.item['display_name']" prop:role="therapist-card-title"></anvil-component>
-  <anvil-component type="Label" name="therapist_specialties" bind:text="self.item['detail']" prop:role="therapist-card-specialties"></anvil-component>
-  <anvil-component type="Label" name="therapist_bio" bind:text="self.item['bio']" prop:role="therapist-card-bio"></anvil-component>
+  <anvil-component type="Label" name="therapist_name" prop:role="therapist-card-title" bind:text="self.item['display_name']"></anvil-component>
+  <anvil-component type="Label" name="therapist_specialties" prop:role="therapist-card-specialties" bind:text="self.item['detail']"></anvil-component>
+  <anvil-component type="Label" name="therapist_bio" prop:role="therapist-card-bio" bind:text="self.item['bio']"></anvil-component>
 </anvil-form>

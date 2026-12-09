@@ -1,9 +1,9 @@
 <anvil-form container="ColumnPanel" prop:role="record-card">
   <div class="record-main">
-    <div class="record-heading"><anvil-component type="Label" name="customer_label" bind:text="self.item['customer_name']" prop:role="record-title"></anvil-component><anvil-component type="Label" name="status_label" bind:text="self.item['status']" prop:role="status-chip"></anvil-component></div>
-    <anvil-component type="Label" name="booking_detail" bind:text="self.item['summary']" prop:role="record-detail"></anvil-component>
-    <anvil-component type="Label" name="contact_detail" bind:text="self.item['contact']" prop:role="record-detail"></anvil-component>
-    <anvil-component type="Label" name="notes_detail" bind:text="self.item['notes_label']" prop:role="record-note"></anvil-component>
+    <div class="record-heading"><anvil-component type="Label" name="customer_label" prop:role="record-title" bind:text="self.item['customer_name']"></anvil-component><anvil-component type="Label" name="status_label" prop:role="status-chip" bind:text="self.item['status']"></anvil-component></div>
+    <anvil-component type="Label" name="booking_detail" prop:role="record-detail" bind:text="self.item['summary']"></anvil-component>
+    <anvil-component type="Label" name="contact_detail" prop:role="record-detail" bind:text="self.item['contact']"></anvil-component>
+    <anvil-component type="Label" name="notes_detail" prop:role="record-note" bind:text="self.item['notes_label']"></anvil-component>
   </div>
   <div class="record-actions"><anvil-component type="DropDown" name="status_picker"></anvil-component><anvil-component type="Button" name="save_status_button" prop:text="Save status" prop:role="secondary-button"></anvil-component><anvil-component type="Label" name="row_feedback" prop:role="row-feedback"></anvil-component></div>
 </anvil-form>

@@ -1,5 +1,5 @@
 <anvil-form container="ColumnPanel" prop:role="public-service-card">
-  <anvil-component type="Label" name="service_name" bind:text="self.item['name']" prop:role="public-service-name"></anvil-component>
-  <anvil-component type="Label" name="service_description" bind:text="self.item['description']" prop:role="public-service-description"></anvil-component>
+  <anvil-component type="Label" name="service_name" prop:role="public-service-name" bind:text="self.item['name']"></anvil-component>
+  <anvil-component type="Label" name="service_description" prop:role="public-service-description" bind:text="self.item['description']"></anvil-component>
   <div class="public-service-meta"><span><anvil-component type="Label" name="service_duration" bind:text="self.item['duration_label']"></anvil-component></span><span class="meta-price"><anvil-component type="Label" name="service_price" bind:text="self.item['price_label']"></anvil-component></span></div>
 </anvil-form>

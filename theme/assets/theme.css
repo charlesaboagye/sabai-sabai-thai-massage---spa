@@ -321,7 +321,7 @@ textarea.anvil-text-area:disabled,
   color: var(--blank-text);
 }
 
-/* Stillwater massage studio public site and operations desk. */
+/* Sabai Sabai Thai Massage & Spa public site and operations desk. */
 body {
   background: var(--blank-bg);
   letter-spacing: 0.005em;
@@ -903,6 +903,9 @@ body {
 .fine-print { margin: 13px 0 0; color: var(--blank-muted); font-size: 9px; }
 
 @media (max-width: 860px) {
+  .page-header { flex-wrap: wrap; }
+  .page-header > div:first-child { flex: 1 1 100%; flex-wrap: wrap; }
+  .page-actions { flex: 1 1 100%; justify-content: flex-start; }
   .wellness-hero { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 28px; }
   .hero-art { min-height: 370px; }
   .booking-section { grid-template-columns: 1fr; }
@@ -912,11 +915,11 @@ body {
 }
 
 @media (max-width: 620px) {
-  .page-header { display: flex; align-items: center; padding: 13px 18px; }
+  .page-header { display: flex; align-items: flex-start; padding: 13px 18px; }
   .page-header > div:first-child { display: block; }
   .page-header .subtitle { display: none; }
-  .anvil-role-brand-title { font-size: 21px; }
-  .page-actions { justify-content: flex-end; gap: 3px; margin-top: 0; }
+  .anvil-role-brand-title { display: block; max-width: 100%; font-size: clamp(16px, 4.8vw, 21px); line-height: 1.2; }
+  .page-actions { flex: 1 1 100%; justify-content: flex-start; gap: 3px; margin-top: 0; }
   .page-header a { padding: 0 7px; font-size: 11px; }
   .page-main { width: calc(100% - 28px); }
   .wellness-hero { grid-template-columns: 1fr; padding: 48px 8px 54px; }
@@ -980,4 +983,44 @@ body {
 
 .anvil-notification-message {
   font-size: inherit;
+}
+
+.therapist-section,
+.client-forms-section { padding: 42px 8px; border-top: 1px solid var(--blank-border); }
+.anvil-role-therapist-grid > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.anvil-role-therapist-card { min-height: 150px; padding: 21px; border: 1px solid var(--blank-border); background: var(--blank-surface); }
+.anvil-role-therapist-card-title { display: block; margin: 3px 0 5px; color: var(--blank-primary-dark); font-family: Georgia, "Times New Roman", serif; font-size: 24px; }
+.anvil-role-therapist-card-specialties { display: block; color: var(--blank-primary); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.anvil-role-therapist-card-bio { display: block; margin-top: 9px; color: var(--blank-muted); font-size: 12px; }
+.client-form-card { display: grid; gap: 14px; padding: 22px; border: 1px solid var(--blank-border); background: var(--blank-surface); }
+.client-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.client-form-grid .anvil-text-area { min-height: 82px; }
+.rating-comment { grid-column: 1 / -1; }
+.anvil-role-booking-feedback { max-width: 620px; overflow-wrap: anywhere; }
+.crm-note-form,
+.sales-filter,
+.bar-product-form,
+.bar-sale-form { display: grid; align-items: end; gap: 12px; margin: 18px 0; padding: 18px; border: 1px solid var(--blank-border); background: #f7f7f1; }
+.crm-note-form { grid-template-columns: minmax(180px, .8fr) minmax(220px, 2fr) auto; }
+.sales-filter { grid-template-columns: repeat(2, minmax(160px, 1fr)) auto; width: min(680px, 100%); }
+.bar-product-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bar-sale-form { grid-template-columns: minmax(160px, 1.4fr) minmax(110px, .6fr) minmax(180px, 1fr) auto auto; }
+.sales-stats { margin-top: 18px; }
+.sales-stats .stat-card { min-height: 130px; }
+
+@media (max-width: 860px) {
+  .crm-note-form { grid-template-columns: 1fr 1fr; }
+  .bar-sale-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .therapist-section,
+  .client-forms-section { padding: 30px 4px; }
+  .client-form-card { padding: 16px; }
+  .client-form-grid,
+  .crm-note-form,
+  .sales-filter,
+  .bar-product-form,
+  .bar-sale-form { grid-template-columns: 1fr; }
+  .rating-comment { grid-column: auto; }
 }

@@ -110,8 +110,13 @@ def _booking_record(row: Any) -> dict[str, Any]:
         "time_slot": row["time_slot"],
         "duration_minutes": duration,
         "price": price,
-        "summary": "{} · {} · {} · {} min · ${:,.0f}".format(
-            row["service_name"], mode, date_label, duration, price
+        "summary": "{} · {} · {} · with {} · {} min · USD {:,.0f}".format(
+            row["service_name"],
+            mode,
+            date_label,
+            row.get("therapist_name") or "Therapist to be assigned",
+            duration,
+            price,
         ),
         "contact": "{} · {}{}".format(
             row["customer_email"],
@@ -223,6 +228,7 @@ def _therapist_record(row: Any) -> dict[str, Any]:
     specialties = list(row["specialties"] or [])
     return {
         "id": row.get_id(),
+        "title": row["display_name"],
         "display_name": row["display_name"],
         "bio": row["bio"] or "",
         "specialties": specialties,
@@ -456,7 +462,7 @@ def get_dashboard_data() -> dict[str, Any]:
                     quantity, _money(row["price"]), "RESTOCK" if low_stock else row["category"] or "Ready to serve"
                 ),
             })
-        bar_products.sort(key=lambda item: item["name"].lower())
+        bar_products.sort(key=lambda item: str(item["name"]).lower())
 
     staff = []
     payroll = []
@@ -507,23 +513,49 @@ def get_dashboard_data() -> dict[str, Any]:
         for row in app_tables.bookings.search(status="completed"):
             email = str(row["customer_email"] or "").lower()
             completed_by_email.setdefault(email, []).append(row)
-        for row in app_tables.crm_clients.search():
-            visits = completed_by_email.get(str(row["email"] or "").lower(), [])
+        crm_by_email = {
+            str(row["email"] or "").lower(): row
+            for row in app_tables.crm_clients.search()
+        }
+        booked_clients: dict[str, dict[str, str]] = {}
+        for booking in app_tables.bookings.search():
+            email = str(booking["customer_email"] or "").lower()
+            if email and email not in booked_clients:
+                booked_clients[email] = {
+                    "email": email,
+                    "full_name": booking["customer_name"] or email,
+                    "phone": booking["customer_phone"] or "",
+                }
+        client_emails = set(crm_by_email) | set(booked_clients)
+        for email in client_emails:
+            profile = crm_by_email.get(email)
+            legacy_profile = booked_clients.get(email, {})
+            visits = completed_by_email.get(email, [])
             last_visit = max(
                 (visit["appointment_date"] for visit in visits if visit["appointment_date"]),
                 default=None,
             )
+            full_name = profile["full_name"] if profile else legacy_profile["full_name"]
+            phone = profile["phone"] if profile else legacy_profile["phone"]
+            notes = profile["notes"] if profile else ""
             clients.append({
-                "email": row["email"],
-                "full_name": row["full_name"],
-                "phone": row["phone"] or "",
-                "notes": row["notes"] or "",
+                "email": email,
+                "full_name": full_name,
+                "title": full_name,
+                "phone": phone or "",
+                "notes": notes or "",
                 "visit_detail": "{} completed visit{}{}".format(
                     len(visits),
                     "" if len(visits) == 1 else "s",
                     " · Last " + last_visit.strftime("%b %d, %Y") if last_visit else "",
                 ),
-                "contact": "{} · {}".format(row["email"], row["phone"] or "No phone"),
+                "contact": "{} · {}".format(email, phone or "No phone"),
+                "detail": "{} · {} · {}{}".format(
+                    email,
+                    phone or "No phone",
+                    "{} completed visit{}".format(len(visits), "" if len(visits) == 1 else "s"),
+                    " · Last " + last_visit.strftime("%b %d, %Y") if last_visit else "",
+                ),
             })
         clients.sort(key=lambda item: item["full_name"].lower())
 
@@ -563,8 +595,10 @@ def get_dashboard_data() -> dict[str, Any]:
                 (item for item in booking_rows if item.get("client_reference") == row["client_reference"]),
                 None,
             )
+            if booking is None:
+                continue
             consultation_records.append({
-                "title": "{} · {}".format(booking["customer_name"], booking["appointment_date"].strftime("%b %d, %Y") if booking and booking["appointment_date"] else ""),
+                "title": "{} · {}".format(booking["customer_name"], booking["appointment_date"].strftime("%b %d, %Y") if booking["appointment_date"] else ""),
                 "detail": "Goals: {} | Focus: {} | Pressure: {} | Allergies: {} | Health notes: {}".format(
                     row["goals"] or "Not specified",
                     row["focus_areas"] or "Not specified",
@@ -929,11 +963,25 @@ def update_client_notes(email: str, notes: str) -> dict[str, Any]:
     client_email = email.strip().lower() if isinstance(email, str) else ""
     row = app_tables.crm_clients.get(email=client_email) if client_email else None
     if row is None:
-        return {"ok": False, "message": "Choose a client from the CRM list."}
+        booking = next(
+            (item for item in app_tables.bookings.search() if str(item["customer_email"] or "").lower() == client_email),
+            None,
+        )
+        if booking is None:
+            return {"ok": False, "message": "Choose a client from the CRM list."}
     note = notes.strip() if isinstance(notes, str) else ""
     if len(note) > 1200:
         return {"ok": False, "message": "Keep CRM notes under 1,200 characters."}
-    row.update(notes=note, updated_at=datetime.now())
+    if row is None:
+        app_tables.crm_clients.add_row(
+            email=client_email,
+            full_name=booking["customer_name"],
+            phone=booking["customer_phone"],
+            notes=note,
+            updated_at=datetime.now(),
+        )
+    else:
+        row.update(notes=note, updated_at=datetime.now())
     return {"ok": True, "message": "CRM notes saved."}
 
 
@@ -1020,11 +1068,40 @@ def _complete_bar_sale(
     return {"ok": True, "message": "Refreshment sale recorded for USD {:,.2f}.".format(total)}
 
 
+@anvil.server.callable(require_user=True)
+def restock_bar_product(product_id: str, quantity: float) -> dict[str, Any]:
+    current = _profile()
+    if not _has_role(current, ("owner", "manager", "receptionist")):
+        return {"ok": False, "message": "You do not have permission to manage the refreshment bar."}
+    try:
+        amount = float(quantity)
+    except (TypeError, ValueError):
+        return {"ok": False, "message": "Enter a valid restock quantity."}
+    if not math.isfinite(amount) or amount <= 0 or amount > 1_000_000:
+        return {"ok": False, "message": "Restock quantity must be positive and under 1,000,000."}
+    if not isinstance(product_id, str) or not product_id:
+        return {"ok": False, "message": "Choose a refreshment to restock."}
+    return _apply_bar_restock(product_id, amount)
+
+
+@in_transaction
+def _apply_bar_restock(product_id: str, amount: float) -> dict[str, Any]:
+    product = app_tables.bar_products.get_by_id(product_id)
+    if product is None or not product["active"]:
+        return {"ok": False, "message": "That refreshment is no longer available."}
+    updated_quantity = float(product["quantity"] or 0) + amount
+    if updated_quantity > 1_000_000:
+        return {"ok": False, "message": "Bar stock cannot exceed 1,000,000 units."}
+    product.update(quantity=updated_quantity, updated_at=datetime.now())
+    return {"ok": True, "message": "Refreshment stock updated."}
+
+
 def _sales_summary(start_date: date, end_date: date) -> dict[str, Any]:
     massage_revenue = 0.0
     completed_sessions = 0
     for row in app_tables.bookings.search(status="completed"):
-        if start_date <= row["appointment_date"] <= end_date:
+        appointment_date = row["appointment_date"]
+        if appointment_date and start_date <= appointment_date <= end_date:
             massage_revenue += _money(row["price"])
             completed_sessions += 1
     bar_revenue = 0.0

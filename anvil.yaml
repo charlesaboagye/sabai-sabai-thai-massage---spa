@@ -1,4 +1,4 @@
-allow_embedding: false
+allow_embedding: true
 db_schema:
   bar_products:
     client: none
@@ -141,15 +141,15 @@ db_schema:
     server: full
     title: Users
 metadata: {description: Book restorative massage and manage your wellness studio., logo_img: 'asset:SABAI SABAI LOGO.jpg', title: SABAI SABAI THAI MASSAGE & SPA}
-name: Stillwater Massage & Bodywork
+name: SABAI SABAI THAI MASSAGE & SPA
 package_name: SABAI_SABAI_THAI_MASSAGE___SPA
 runtime_options:
   client_version: '3'
   server_spec: {base: python314}
   version: 3
 services:
-- client_config: {enable_v2: true}
-  server_config: {}
+- client_config: {enable_split: false, enable_v2: false}
+  server_config: {auto_create_missing_columns: true}
   source: /runtime/services/tables.yml
 - client_config: {allow_signup: false, use_email: true}
   server_config: {user_table: users}

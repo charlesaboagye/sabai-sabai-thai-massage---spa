@@ -19,6 +19,7 @@ class PublicHome(PublicHomeTemplate):
         ]
         if self.therapists:
             self.therapist_dropdown.selected_value = self.therapists[0]["id"]
+        self.therapist_empty_label.visible = not bool(self.therapists)
         self.service_dropdown.items = [
             ("{} · {} min · ${:,.0f}".format(item["name"], item["duration_minutes"], item["price"]), item["id"])
             for item in self.services
@@ -30,6 +31,15 @@ class PublicHome(PublicHomeTemplate):
         self.booking_date.min_date = date.today() + timedelta(days=1)
         self.booking_date.max_date = date.today() + timedelta(days=90)
         self.time_dropdown.items = []
+        self.consultation_pressure.items = [
+            ("Light", "Light"),
+            ("Medium", "Medium"),
+            ("Firm", "Firm"),
+            ("Discuss first", "Discuss first"),
+        ]
+        self.consultation_pressure.selected_value = "Medium"
+        self.rating_score.items = [(str(score) + " stars", score) for score in (5, 4, 3, 2, 1)]
+        self.rating_score.selected_value = 5
         self._refresh_times()
 
     def _refresh_times(self):
@@ -49,7 +59,7 @@ class PublicHome(PublicHomeTemplate):
         service = next((item for item in self.services if item["id"] == service_id), None)
         modes = service["modes"] if service else []
         labels = {
-            "In-Call": "In-Call · Stillwater studio",
+            "In-Call": "In-Call · Sabai Sabai studio",
             "Out-Call": "Out-Call · Your location (+$25 travel)",
         }
         self.mode_dropdown.items = [(labels[mode], mode) for mode in modes if mode in labels]

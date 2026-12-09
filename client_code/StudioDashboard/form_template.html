@@ -16,6 +16,12 @@
         <anvil-component type="Button" name="payroll_tab" prop:text="Payroll" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="inventory_tab" prop:text="Inventory" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="services_tab" prop:text="Services" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="therapists_tab" prop:text="Therapists" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="clients_tab" prop:text="CRM" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="consultations_tab" prop:text="Consultations" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="ratings_tab" prop:text="Ratings" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="sales_tab" prop:text="Sales" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="bar_tab" prop:text="Refreshment bar" prop:role="dashboard-tab"></anvil-component>
       </div>
       <anvil-component type="Label" name="dashboard_feedback" prop:role="dashboard-feedback"></anvil-component>
     
@@ -83,6 +89,75 @@
           <anvil-component type="Button" name="add_service_button" prop:text="Add service" prop:role="primary-action"></anvil-component>
         </div>
         <anvil-component type="RepeatingPanel" name="service_list_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.ServiceRow" prop:role="record-list"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="therapists_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PRACTITIONER DIRECTORY</p><h2>Therapist profiles</h2></div><p>Publish a short profile so clients can choose a practitioner when booking.</p></div>
+        <div class="service-admin-form">
+          <div class="field-block"><label>Therapist account</label><anvil-component type="DropDown" name="therapist_employee"></anvil-component></div>
+          <div class="field-block service-description-field"><label>Public bio</label><anvil-component type="TextArea" name="therapist_bio" prop:placeholder="Introduce your approach to care"></anvil-component></div>
+          <div class="field-block"><label>Specialties (comma separated)</label><anvil-component type="TextBox" name="therapist_specialties" prop:placeholder="Swedish, deep tissue"></anvil-component></div>
+          <anvil-component type="Button" name="save_therapist_button" prop:text="Publish profile" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="therapist_profiles_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="therapist_profiles_empty" prop:text="No therapist profiles are published yet." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="clients_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CLIENT RELATIONSHIPS</p><h2>CRM</h2></div><p>Booking contacts and completed visit history. Health consultation answers are kept in a separate view.</p></div>
+        <anvil-component type="RepeatingPanel" name="crm_clients_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="crm_empty_label" prop:text="Client profiles appear after someone requests a booking." prop:role="empty-message"></anvil-component>
+        <div class="crm-note-form">
+          <div class="field-block"><label>Client</label><anvil-component type="DropDown" name="crm_client_dropdown"></anvil-component></div>
+          <div class="field-block"><label>Private CRM notes</label><anvil-component type="TextArea" name="crm_notes_input" prop:placeholder="Service preferences or follow-up notes"></anvil-component></div>
+          <anvil-component type="Button" name="save_crm_notes_button" prop:text="Save CRM notes" prop:role="primary-action"></anvil-component>
+        </div>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="consultations_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PRIVATE CLIENT INTAKE</p><h2>Consultation forms</h2></div><p>Visible to managers and the therapist assigned to the booking.</p></div>
+        <anvil-component type="RepeatingPanel" name="consultation_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="consultations_empty_label" prop:text="Submitted consultation forms will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="ratings_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CLIENT FEEDBACK</p><h2>Ratings</h2></div><p>Session ratings are linked to completed bookings and are visible to managers.</p></div>
+        <anvil-component type="RepeatingPanel" name="ratings_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="ratings_empty_label" prop:text="Client ratings will appear here after completed sessions." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="sales_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">REVENUE REPORTING</p><h2>Sales dashboard</h2></div><p>Completed massage sessions and refreshment sales only; pending bookings are excluded.</p></div>
+        <div class="sales-filter">
+          <div class="field-block"><label>From</label><anvil-component type="DatePicker" name="sales_start_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Through</label><anvil-component type="DatePicker" name="sales_end_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <anvil-component type="Button" name="refresh_sales_button" prop:text="Update report" prop:role="primary-action"></anvil-component>
+        </div>
+        <div class="stat-grid sales-stats">
+          <div class="stat-card stat-olive"><span>TOTAL SALES</span><anvil-component type="Label" name="sales_total" prop:role="stat-value" prop:text="$0.00"></anvil-component><small>For selected dates</small></div>
+          <div class="stat-card stat-white"><span>MASSAGE REVENUE</span><anvil-component type="Label" name="sales_massage" prop:role="stat-value" prop:text="$0.00"></anvil-component><small><anvil-component type="Label" name="sales_sessions" prop:text="0 completed sessions"></anvil-component></small></div>
+          <div class="stat-card stat-cream"><span>BAR REVENUE</span><anvil-component type="Label" name="sales_bar" prop:role="stat-value" prop:text="$0.00"></anvil-component><small><anvil-component type="Label" name="sales_transactions" prop:text="0 sales"></anvil-component></small></div>
+        </div>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="bar_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NON-ALCOHOLIC REFRESHMENTS</p><h2>Refreshment bar</h2></div><p>Track water, tea, and other drinks. Each recorded sale deducts stock and appears in the sales dashboard.</p></div>
+        <div class="bar-product-form">
+          <div class="field-block"><label>Drink</label><anvil-component type="TextBox" name="bar_product_name" prop:placeholder="Sparkling water"></anvil-component></div>
+          <div class="field-block"><label>Category</label><anvil-component type="TextBox" name="bar_product_category" prop:placeholder="Water, tea, juice"></anvil-component></div>
+          <div class="field-block"><label>Price ($)</label><anvil-component type="TextBox" name="bar_product_price" prop:type="number" prop:placeholder="3.00"></anvil-component></div>
+          <div class="field-block"><label>Starting stock</label><anvil-component type="TextBox" name="bar_product_quantity" prop:type="number" prop:placeholder="24"></anvil-component></div>
+          <div class="field-block"><label>Reorder at</label><anvil-component type="TextBox" name="bar_product_reorder" prop:type="number" prop:placeholder="6"></anvil-component></div>
+          <anvil-component type="Button" name="add_bar_product_button" prop:text="Add drink" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="bar_products_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <div class="bar-sale-form">
+          <div class="field-block"><label>Drink to sell or restock</label><anvil-component type="DropDown" name="bar_sale_product"></anvil-component></div>
+          <div class="field-block"><label>Quantity</label><anvil-component type="TextBox" name="bar_sale_quantity" prop:type="number" prop:placeholder="1"></anvil-component></div>
+          <div class="field-block"><label>Client email (optional)</label><anvil-component type="TextBox" name="bar_sale_customer" prop:type="email" prop:placeholder="client@example.com"></anvil-component></div>
+          <anvil-component type="Button" name="record_bar_sale_button" prop:text="Record sale" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="restock_bar_button" prop:text="Add stock" prop:role="secondary-button"></anvil-component>
+        </div>
       </anvil-component>
     </div>
   </anvil-block>

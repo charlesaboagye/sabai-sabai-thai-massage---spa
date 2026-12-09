@@ -495,13 +495,18 @@ final class Sabai_Studio_Migrate_Command {
 			WP_CLI::warning('Website settings CSV did not contain a JSON config column.');
 			return;
 		}
-		$current = get_option('sabai_studio_settings', array());
-		$allowed = array_keys($current);
-		unset($allowed[array_search('logo_id', $allowed, true)]);
+		$current = wp_parse_args(get_option('sabai_studio_settings', array()), array('currency' => 'GHS'));
+		$allowed = array_unique(array_merge(array_keys($current), array('currency')));
+		$allowed = array_values(array_diff($allowed, array('logo_id', 'hero_image_id')));
 		foreach ($allowed as $key) {
 			if (array_key_exists($key, $config)) {
 				$current[$key] = $config[$key];
 			}
+		}
+		$currencies = array('GHS', 'GHC', 'USD', 'EUR', 'GBP', 'NGN', 'XOF', 'ZAR', 'CAD', 'AUD');
+		$current['currency'] = strtoupper(sanitize_key((string) ($current['currency'] ?? 'GHS')));
+		if (!in_array($current['currency'], $currencies, true)) {
+			$current['currency'] = 'GHS';
 		}
 		if (!$this->dry_run) {
 			if ($this->logo_path) {

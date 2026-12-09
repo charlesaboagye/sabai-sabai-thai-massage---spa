@@ -141,11 +141,16 @@
       setFeedback(form, 'Sending your request…');
       try {
         const result = await api('/bookings', { method: 'POST', body: JSON.stringify(formData(form)) });
-        setFeedback(form, result.message + ' Booking reference: ' + result.reference, 'success');
         form.dataset.lastReference = result.reference;
         page.querySelectorAll('[data-ss-form="consultation"] [name="client_reference"], [data-ss-form="rating"] [name="client_reference"]').forEach(function (input) {
           input.value = result.reference;
         });
+        if (result.checkout_url) {
+          setFeedback(form, 'Booking saved. Redirecting to secure checkout…', 'success');
+          window.location.assign(result.checkout_url);
+          return;
+        }
+        setFeedback(form, result.message + ' Booking reference: ' + result.reference, 'success');
       } catch (error) {
         setFeedback(form, error.message, 'error');
       } finally {

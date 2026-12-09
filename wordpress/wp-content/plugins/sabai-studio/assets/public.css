@@ -35,6 +35,8 @@
 .ss-hero-mark i { position: absolute; width: 130%; height: 1px; background: rgba(78,107,88,.2); transform: rotate(35deg); }
 .ss-hero-mark i:nth-of-type(2) { transform: rotate(-35deg); }
 .ss-hero-mark i:nth-of-type(3) { width: 1px; height: 130%; transform: none; }
+.ss-hero-image { width: min(32vw, 370px); aspect-ratio: 4 / 5; justify-self: center; overflow: hidden; border-radius: 46% 46% 10px 10px; box-shadow: 0 24px 60px rgba(52,77,62,.16); }
+.ss-hero-image img, .ss-hero-image video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ss-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: 6px; background: var(--ss-green); color: #fff !important; cursor: pointer; font: inherit; font-weight: 700; text-decoration: none; transition: background .15s ease, transform .15s ease; }
 .ss-button:hover, .ss-button:focus { background: var(--ss-green-dark); transform: translateY(-1px); }
 .ss-button:disabled { cursor: wait; opacity: .6; transform: none; }
@@ -49,6 +51,8 @@
 .ss-section-heading > p { max-width: 560px; margin: 0; color: var(--ss-muted); }
 .ss-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .ss-card { min-height: 235px; padding: 24px; border: 1px solid var(--ss-border); border-radius: 8px; background: var(--ss-surface); }
+.ss-service-card { overflow: hidden; }
+.ss-service-photo { display: block; width: calc(100% + 48px); height: 180px; margin: -24px -24px 22px; object-fit: cover; }
 .ss-card h3 { margin: 0 0 12px; color: var(--ss-green-dark); font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 400; }
 .ss-card > p:not(.ss-eyebrow) { color: var(--ss-muted); }
 .ss-card-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--ss-border); }
@@ -61,6 +65,8 @@
 .ss-location-grid article > p:last-child { max-width: 490px; margin: 0; color: var(--ss-muted); }
 .ss-therapist-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .ss-therapist-card { min-height: 220px; }
+.ss-therapist-photo { display: block; width: 92px; height: 92px; margin-bottom: 18px; border-radius: 50%; object-fit: cover; }
+video.ss-therapist-photo { width: 100%; height: 190px; border-radius: 8px; }
 .ss-avatar { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 50%; background: #e8ece2; color: var(--ss-green); font-family: Georgia, serif; font-size: 23px; }
 .ss-empty { grid-column: 1 / -1; padding: 24px; border: 1px dashed var(--ss-border); border-radius: 8px; color: var(--ss-muted); }
 .ss-booking-section { background: #e9e9dd; }
@@ -74,6 +80,9 @@
 .ss-field-wide { grid-column: 1 / -1; }
 .ss-outcall-field[hidden] { display: none; }
 .ss-notice { margin: 0 0 16px; color: var(--ss-muted); font-size: 13px; }
+.ss-payment-feedback { margin: 16px 0; padding: 14px 18px; border: 1px solid rgba(52,77,62,.2); border-radius: 8px; background: #f5f2e9; }
+.ss-payment-feedback.is-success { color: #245638; background: #edf6ef; }
+.ss-payment-feedback.is-error { color: #8a3428; background: #fbefec; }
 .ss-feedback { min-height: 1.4em; margin: 10px 0; color: var(--ss-muted); }
 .ss-feedback.is-error { color: #a43d32; }
 .ss-feedback.is-success { color: #345b3e; }
@@ -86,17 +95,30 @@
 .ss-consent input { margin-top: 5px; }
 .ss-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 24px clamp(20px, 5vw, 72px); background: var(--ss-green-dark); color: #f7f6ed; font-size: 12px; }
 .ss-footer strong { font-size: 13px; letter-spacing: .08em; }
+.ss-customer-dashboard { --ss-surface: #fffdf8; --ss-text: #29382e; --ss-muted: #758074; --ss-border: #e1e3d9; --ss-green-dark: #344d3e; max-width: 1180px; margin: 36px auto; padding: clamp(20px, 5vw, 56px); border: 1px solid var(--ss-border); border-radius: 10px; background: var(--ss-surface); color: var(--ss-text); font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.ss-customer-heading { padding-bottom: 24px; border-bottom: 1px solid var(--ss-border); }
+.ss-customer-heading h2 { margin: 0 0 8px; color: var(--ss-green-dark); font: 400 clamp(32px, 4vw, 46px)/1.1 Georgia, "Times New Roman", serif; }
+.ss-customer-heading > p:not(.ss-eyebrow) { color: var(--ss-muted); }
+.ss-customer-section { margin-top: 30px; }
+.ss-customer-section h3 { margin: 0 0 14px; color: var(--ss-green-dark); font: 400 27px/1.2 Georgia, "Times New Roman", serif; }
+.ss-customer-table-wrap { overflow-x: auto; }
+.ss-customer-table { width: 100%; min-width: 650px; border-collapse: collapse; }
+.ss-customer-table th, .ss-customer-table td { padding: 12px 14px; border-bottom: 1px solid var(--ss-border); text-align: left; vertical-align: top; }
+.ss-customer-table th { color: var(--ss-muted); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+.ss-customer-dashboard .ss-empty { margin: 0; background: #fff; }
 @media (max-width: 760px) {
   .ss-header { align-items: flex-start; flex-direction: column; gap: 12px; }
   .ss-header nav { width: 100%; }
   .ss-header nav a { padding: 8px; }
   .ss-hero { grid-template-columns: 1fr; min-height: 0; padding-top: 58px; padding-bottom: 58px; }
   .ss-hero-mark { position: absolute; right: -40px; bottom: -60px; width: 230px; opacity: .25; }
+  .ss-hero-image { position: absolute; right: -18px; bottom: -24px; width: 150px; height: 190px; opacity: .3; }
   .ss-intro, .ss-section-heading { grid-template-columns: 1fr; gap: 12px; }
   .ss-intro { padding-top: 48px; padding-bottom: 48px; }
   .ss-card-grid { grid-template-columns: 1fr; }
   .ss-location-grid, .ss-client-forms { grid-template-columns: 1fr; }
   .ss-location-grid article { min-height: 210px; padding: 38px 24px; }
   .ss-section, .ss-booking-section, .ss-client-forms { padding-top: 48px; padding-bottom: 48px; }
+  .ss-customer-dashboard { margin: 18px 12px; padding: 20px 16px; }
 }
 @media (max-width: 520px) { .ss-fields { grid-template-columns: 1fr; } .ss-field-wide { grid-column: auto; } .ss-card-meta { align-items: flex-start; flex-direction: column; } .ss-card-meta span { text-align: left; } }

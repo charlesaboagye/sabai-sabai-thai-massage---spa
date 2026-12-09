@@ -23,5 +23,14 @@
 .sabai-record dt { margin-top: 8px; font-weight: 700; }
 .sabai-record dd { margin: 2px 0 0; }
 .sabai-logo-preview { display: block; max-width: 180px; max-height: 100px; object-fit: contain; }
+.sabai-image-current { margin: 8px 0 12px; }
+.sabai-image-preview { display: block; max-width: min(100%, 320px); max-height: 200px; border-radius: 6px; object-fit: cover; }
+.sabai-video-preview { display: block; width: min(100%, 420px); max-height: 240px; border-radius: 6px; background: #171a17; }
+.sabai-image-current + .sabai-field { margin-top: 8px; }
+.sabai-admin-actions { display: flex; align-items: flex-start; gap: 8px; min-width: 260px; }
+.sabai-admin-actions .sabai-admin-form { min-width: 0; }
+.sabai-admin-actions .sabai-field { margin-bottom: 4px; }
+.sabai-admin-actions .sabai-field span { display: none; }
+.sabai-integration-status { margin: 12px 0; padding-left: 22px; }
 .sabai-admin-form > p:last-child { margin-bottom: 0; }
 @media (max-width: 782px) { .sabai-admin-panel { padding: 14px; } .sabai-tabs { display: flex; flex-wrap: wrap; } }

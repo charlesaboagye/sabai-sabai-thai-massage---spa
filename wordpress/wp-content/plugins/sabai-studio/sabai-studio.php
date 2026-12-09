@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Sabai Studio
- * Description: Booking, staff, inventory and studio operations for Sabai Sabai Thai Massage & Spa.
- * Version: 1.1.0
+ * Description: Booking, customer and staff dashboards, inventory and studio operations for Sabai Sabai Thai Massage & Spa.
+ * Version: 1.6.0
  * Requires PHP: 7.4
  * Text Domain: sabai-studio
  */
@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('SABAI_STUDIO_VERSION', '1.1.0');
+define('SABAI_STUDIO_VERSION', '1.6.0');
 define('SABAI_STUDIO_FILE', __FILE__);
 define('SABAI_STUDIO_DIR', plugin_dir_path(__FILE__));
 define('SABAI_STUDIO_URL', plugin_dir_url(__FILE__));

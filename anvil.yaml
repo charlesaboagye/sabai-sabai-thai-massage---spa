@@ -1,6 +1,148 @@
 allow_embedding: false
-name: Minimal Theme 2
-package_name: Minimal_Theme_2
+db_schema:
+  bar_products:
+    client: none
+    columns:
+    - {name: name, type: string}
+    - {name: category, type: string}
+    - {name: price, type: number}
+    - {name: quantity, type: number}
+    - {name: reorder_level, type: number}
+    - {name: active, type: bool}
+    - {name: updated_at, type: datetime}
+    server: full
+    title: Refreshment Bar Products
+  bar_sales:
+    client: none
+    columns:
+    - {name: product_id, type: string}
+    - {name: product_name, type: string}
+    - {name: quantity, type: number}
+    - {name: unit_price, type: number}
+    - {name: total, type: number}
+    - {name: customer_email, type: string}
+    - {name: sold_by, type: string}
+    - {name: sold_at, type: datetime}
+    server: full
+    title: Refreshment Bar Sales
+  bookings:
+    client: none
+    columns:
+    - {name: service_id, type: string}
+    - {name: service_name, type: string}
+    - {name: service_mode, type: string}
+    - {name: duration_minutes, type: number}
+    - {name: price, type: number}
+    - {name: appointment_date, type: date}
+    - {name: time_slot, type: string}
+    - {name: customer_name, type: string}
+    - {name: customer_email, type: string}
+    - {name: customer_phone, type: string}
+    - {name: customer_address, type: string}
+    - {name: notes, type: string}
+    - {name: status, type: string}
+    - {name: created_at, type: datetime}
+    - {name: therapist_profile_id, type: string}
+    - {name: therapist_name, type: string}
+    - {name: client_reference, type: string}
+    server: full
+    title: Bookings
+  client_ratings:
+    client: none
+    columns:
+    - {name: client_reference, type: string}
+    - {name: customer_name, type: string}
+    - {name: rating, type: number}
+    - {name: comment, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Client Ratings
+  consultations:
+    client: none
+    columns:
+    - {name: client_reference, type: string}
+    - {name: goals, type: string}
+    - {name: focus_areas, type: string}
+    - {name: pressure_preference, type: string}
+    - {name: allergies, type: string}
+    - {name: health_notes, type: string}
+    - {name: consent, type: bool}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Consultations
+  crm_clients:
+    client: none
+    columns:
+    - {name: email, type: string}
+    - {name: full_name, type: string}
+    - {name: phone, type: string}
+    - {name: notes, type: string}
+    - {name: updated_at, type: datetime}
+    server: full
+    title: CRM Clients
+  inventory_items:
+    client: none
+    columns:
+    - {name: name, type: string}
+    - {name: category, type: string}
+    - {name: quantity, type: number}
+    - {name: unit, type: string}
+    - {name: reorder_level, type: number}
+    - {name: unit_cost, type: number}
+    - {name: updated_at, type: datetime}
+    server: full
+    title: Inventory
+  payroll_records:
+    client: none
+    columns:
+    - {name: employee_email, type: string}
+    - {name: period_start, type: date}
+    - {name: hours, type: number}
+    - {name: hourly_rate, type: number}
+    - {name: gross_pay, type: number}
+    - {name: status, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Payroll
+  services:
+    client: none
+    columns:
+    - {name: name, type: string}
+    - {name: description, type: string}
+    - {name: duration_minutes, type: number}
+    - {name: price, type: number}
+    - {name: modes, type: simpleObject}
+    - {name: active, type: bool}
+    server: full
+    title: Services
+  therapist_profiles:
+    client: none
+    columns:
+    - {name: user_email, type: string}
+    - {name: display_name, type: string}
+    - {name: bio, type: string}
+    - {name: specialties, type: simpleObject}
+    - {name: active, type: bool}
+    - {name: updated_at, type: datetime}
+    server: full
+    title: Therapist Profiles
+  users:
+    client: none
+    columns:
+    - {name: email, type: string}
+    - {name: enabled, type: bool}
+    - {name: signed_up, type: datetime}
+    - {name: password_hash, type: string}
+    - {name: confirmed_email, type: bool}
+    - {name: remembered_logins, type: simpleObject}
+    - {name: role, type: string}
+    - {name: full_name, type: string}
+    - {name: pay_rate, type: number}
+    server: full
+    title: Users
+metadata: {description: Book restorative massage and manage your wellness studio., logo_img: 'asset:SABAI SABAI LOGO.jpg', title: SABAI SABAI THAI MASSAGE & SPA}
+name: Stillwater Massage & Bodywork
+package_name: SABAI_SABAI_THAI_MASSAGE___SPA
 runtime_options:
   client_version: '3'
   server_spec: {base: python314}
@@ -9,4 +151,7 @@ services:
 - client_config: {enable_v2: true}
   server_config: {}
   source: /runtime/services/tables.yml
-startup: {module: Form1, type: form}
+- client_config: {allow_signup: false, use_email: true}
+  server_config: {user_table: users}
+  source: /runtime/services/anvil/users.yml
+startup: {module: PublicHome, type: form}

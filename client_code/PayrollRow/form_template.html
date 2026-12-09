@@ -1,0 +1,5 @@
+<anvil-form container="ColumnPanel" prop:role="record-card payroll-record">
+  <div class="record-main"><anvil-component type="Label" name="payroll_employee_label" bind:text="self.item['employee_email']" prop:role="record-title"></anvil-component><anvil-component type="Label" name="payroll_detail_label" bind:text="self.item['payroll_detail']" prop:role="record-detail"></anvil-component></div>
+  <div class="record-actions"><anvil-component type="Label" name="gross_pay_label" bind:text="self.item['gross_pay_label']" prop:role="gross-pay"></anvil-component><anvil-component type="Button" name="payroll_status_button" prop:role="secondary-button"></anvil-component></div>
+  <anvil-component type="Label" name="row_feedback" prop:role="row-feedback"></anvil-component>
+</anvil-form>

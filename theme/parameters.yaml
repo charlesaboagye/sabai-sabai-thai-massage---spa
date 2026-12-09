@@ -1,26 +1,79 @@
 color_scheme:
   colors:
-  - {color: '#176b87', name: Primary}
-  - {color: '#f7f8fa', name: Background}
-  - {color: '#ffffff', name: Surface}
-  - {color: '#1d2430', name: Text}
-  - {color: '#667085', name: Muted}
-  - {color: '#d8dee8', name: Border}
-  - {color: '#0e4254', name: Primary Dark}
-  - {color: 'rgba(23, 107, 135, 0.18)', name: Focus Ring}
-  - {color: '#ffffff', name: Control Background}
-  - {color: '#f9fbfc', name: Control Background Hover}
-  - {color: '#eef2f6', name: Control Disabled}
-  - {color: '#eef5f7', name: Surface Muted}
+  - {color: '#4e6b58', name: Primary}
+  - {color: '#f4f1e9', name: Background}
+  - {color: '#fffdf8', name: Surface}
+  - {color: '#29382e', name: Text}
+  - {color: '#758074', name: Muted}
+  - {color: '#e1e3d9', name: Border}
+  - {color: '#344d3e', name: Primary Dark}
+  - {color: 'rgba(78, 107, 88, 0.20)', name: Focus Ring}
+  - {color: '#fffefa', name: Control Background}
+  - {color: '#f9f8f2', name: Control Background Hover}
+  - {color: '#eceee7', name: Control Disabled}
+  - {color: '#edf0e8', name: Surface Muted}
+  - {color: '#b87758', name: Warm Accent}
 roles:
 - components: [Button]
+  name: primary-action
+- components: [Button]
   name: secondary-button
+- components: [Button]
+  name: text-button
+- components: [Button]
+  name: dashboard-tab
+- components: [RepeatingPanel]
+  name: record-list
+- components: [RepeatingPanel]
+  name: service-grid
+- components: [ColumnPanel]
+  name: dashboard-panel
+- components: [ColumnPanel]
+  name: record-card
+- components: [ColumnPanel]
+  name: public-service-card
+- components: [Label]
+  name: brand-title
 - components: [Label]
   name: eyebrow
 - components: [Label]
   name: h1
 - components: [Label]
   name: lede
+- components: [Label]
+  name: stat-value
+- components: [Label]
+  name: record-title
+- components: [Label]
+  name: record-detail
+- components: [Label]
+  name: record-note
+- components: [Label]
+  name: status-chip
+- components: [Label]
+  name: gross-pay
+- components: [Label]
+  name: dashboard-feedback
+- components: [Label]
+  name: row-feedback
+- components: [Label]
+  name: empty-message
+- components: [Label]
+  name: public-service-name
+- components: [Label]
+  name: public-service-description
+- components: [Label]
+  name: booking-feedback
+- components: [Label]
+  name: booking-error
+- components: [Label]
+  name: booking-success
+- components: [Label]
+  name: dashboard-success
+- components: [Label]
+  name: row-success
+- components: [Label]
+  name: low-stock-chip
 - components: [ColumnPanel]
   display_in_toolbox: true
   name: card

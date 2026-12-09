@@ -1,0 +1,92 @@
+<anvil-form layout="SABAI_SABAI_THAI_MASSAGE___SPA.Layouts.BaseLayout">
+  <anvil-block slot="actions">
+    <a href="/" class="header-book-link">Public site</a>
+    <anvil-component type="Button" name="sign_out_button" prop:text="Sign out" prop:role="secondary-button"></anvil-component>
+  </anvil-block>
+  <anvil-block slot="content">
+    <div class="dashboard-shell">
+      <div class="dashboard-welcome">
+        <div><p class="eyebrow">STUDIO OPERATIONS</p><h1>Good to see you, <anvil-component type="Label" name="welcome_name" prop:text="there"></anvil-component></h1><p class="dashboard-intro">A clear view of today’s care and the details that keep it running.</p></div>
+        <div class="role-chip"><span class="role-dot"></span><anvil-component type="Label" name="role_label" prop:text="TEAM"></anvil-component></div>
+      </div>
+      <div class="dashboard-nav">
+        <anvil-component type="Button" name="overview_tab" prop:text="Overview" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="bookings_tab" prop:text="Bookings" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="team_tab" prop:text="Team &amp; roles" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="payroll_tab" prop:text="Payroll" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="inventory_tab" prop:text="Inventory" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="services_tab" prop:text="Services" prop:role="dashboard-tab"></anvil-component>
+      </div>
+      <anvil-component type="Label" name="dashboard_feedback" prop:role="dashboard-feedback"></anvil-component>
+    
+      <anvil-component type="ColumnPanel" name="overview_panel" prop:role="dashboard-panel">
+        <div class="stat-grid">
+          <div class="stat-card stat-olive"><span>TODAY’S SESSIONS</span><anvil-component type="Label" name="stat_today" prop:role="stat-value" prop:text="0"></anvil-component><small>On the studio calendar</small></div>
+          <div class="stat-card stat-cream"><span>NEEDS CONFIRMATION</span><anvil-component type="Label" name="stat_pending" prop:role="stat-value" prop:text="0"></anvil-component><small>Booking requests to review</small></div>
+          <div class="stat-card stat-white"><span>TEAM MEMBERS</span><anvil-component type="Label" name="stat_team" prop:role="stat-value" prop:text="0"></anvil-component><small>Active studio accounts</small></div>
+          <div class="stat-card stat-white"><span>LOW STOCK</span><anvil-component type="Label" name="stat_low_stock" prop:role="stat-value" prop:text="0"></anvil-component><small>Items at reorder level</small></div>
+        </div>
+        <div class="panel-heading"><div><p class="eyebrow">UP NEXT</p><h2>Recent booking requests</h2></div><anvil-component type="Button" name="overview_bookings_button" prop:text="View all bookings →" prop:role="text-button"></anvil-component></div>
+        <anvil-component type="RepeatingPanel" name="recent_bookings_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.BookingRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="overview_empty_label" prop:text="New booking requests will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+    
+      <anvil-component type="ColumnPanel" name="bookings_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CLIENT CARE</p><h2>Bookings</h2></div><p>Review requests and keep appointment statuses current.</p></div>
+        <anvil-component type="RepeatingPanel" name="all_bookings_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.BookingRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="bookings_empty_label" prop:text="There are no bookings yet." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+    
+      <anvil-component type="ColumnPanel" name="team_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PEOPLE &amp; ACCESS</p><h2>Team and roles</h2></div><p>Set up accounts in the Users service, then assign their studio role and hourly rate here.</p></div>
+        <div class="role-guide"><b>Owner</b> full control <span>·</span> <b>Manager</b> operations and payroll <span>·</span> <b>Therapist</b> bookings <span>·</span> <b>Receptionist</b> bookings and stock</div>
+        <anvil-component type="RepeatingPanel" name="staff_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.StaffRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="staff_empty_label" prop:text="No team accounts are available." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+    
+      <anvil-component type="ColumnPanel" name="payroll_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PAYROLL RECORDS</p><h2>Gross pay tracker</h2></div><p>Prepare draft wage records from the hourly rates saved on team profiles.</p></div>
+        <div class="payroll-form">
+          <div class="field-block"><label>Team member</label><anvil-component type="DropDown" name="payroll_employee"></anvil-component></div>
+          <div class="field-block"><label>Pay period starts</label><anvil-component type="DatePicker" name="payroll_period" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Hours worked</label><anvil-component type="TextBox" name="payroll_hours" prop:type="number" prop:placeholder="40"></anvil-component></div>
+          <anvil-component type="Button" name="create_payroll_button" prop:text="Create draft" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="payroll_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.PayrollRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="payroll_empty_label" prop:text="No payroll records have been created." prop:role="empty-message"></anvil-component>
+        <p class="fine-print">This tracker calculates gross wages only. It does not calculate taxes, deductions, or send payments.</p>
+      </anvil-component>
+    
+      <anvil-component type="ColumnPanel" name="inventory_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">SUPPLIES &amp; STOCK</p><h2>Inventory</h2></div><p>Track treatment-room essentials and flag supplies that need a restock.</p></div>
+        <div class="inventory-form">
+          <div class="field-block"><label>Item</label><anvil-component type="TextBox" name="inventory_name" prop:placeholder="Massage oil"></anvil-component></div>
+          <div class="field-block"><label>Category</label><anvil-component type="TextBox" name="inventory_category" prop:placeholder="Treatment supplies"></anvil-component></div>
+          <div class="field-block"><label>Starting quantity</label><anvil-component type="TextBox" name="inventory_quantity" prop:type="number" prop:placeholder="12"></anvil-component></div>
+          <div class="field-block"><label>Unit</label><anvil-component type="TextBox" name="inventory_unit" prop:placeholder="bottles"></anvil-component></div>
+          <div class="field-block"><label>Reorder at</label><anvil-component type="TextBox" name="inventory_reorder" prop:type="number" prop:placeholder="3"></anvil-component></div>
+          <div class="field-block"><label>Unit cost ($)</label><anvil-component type="TextBox" name="inventory_cost" prop:type="number" prop:placeholder="18"></anvil-component></div>
+          <anvil-component type="Button" name="add_inventory_button" prop:text="Add item" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="inventory_items_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.InventoryRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="inventory_empty_label" prop:text="Your inventory is clear. Add your first item above." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+    
+      <anvil-component type="ColumnPanel" name="services_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">BOOKABLE MENU</p><h2>Massage services</h2></div><p>Keep the service options, session lengths, and pricing up to date.</p></div>
+        <div class="service-admin-form">
+          <div class="field-block"><label>Service name</label><anvil-component type="TextBox" name="service_name_input" prop:placeholder="Restorative massage"></anvil-component></div>
+          <div class="field-block"><label>Duration</label><anvil-component type="DropDown" name="service_duration_input"></anvil-component></div>
+          <div class="field-block"><label>Price ($)</label><anvil-component type="TextBox" name="service_price_input" prop:type="number" prop:placeholder="95"></anvil-component></div>
+          <div class="field-block"><label>Service mode</label><anvil-component type="DropDown" name="service_mode_input"></anvil-component></div>
+          <div class="field-block service-description-field"><label>Description</label><anvil-component type="TextBox" name="service_description_input" prop:placeholder="A short description for clients"></anvil-component></div>
+          <anvil-component type="Button" name="add_service_button" prop:text="Add service" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="service_list_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.ServiceRow" prop:role="record-list"></anvil-component>
+      </anvil-component>
+    </div>
+  </anvil-block>
+  <anvil-block slot="title">
+    <anvil-component type="Label" name="dashboard_title" prop:role="brand-title" prop:text="Studio desk"></anvil-component>
+  </anvil-block>
+</anvil-form>

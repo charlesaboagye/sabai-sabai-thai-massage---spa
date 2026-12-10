@@ -12,17 +12,27 @@
       <div class="dashboard-nav">
         <anvil-component type="Button" name="overview_tab" prop:text="Overview" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="bookings_tab" prop:text="Bookings" prop:role="dashboard-tab"></anvil-component>
-        <anvil-component type="Button" name="team_tab" prop:text="Team &amp; roles" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="invoices_tab" prop:text="Invoices" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="payments_tab" prop:text="Payments" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="team_tab" prop:text="Staff &amp; roles" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="payroll_tab" prop:text="Payroll" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="inventory_tab" prop:text="Inventory" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="services_tab" prop:text="Services" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="therapists_tab" prop:text="Therapists" prop:role="dashboard-tab"></anvil-component>
-        <anvil-component type="Button" name="clients_tab" prop:text="CRM" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="clients_tab" prop:text="Customers" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="consultations_tab" prop:text="Consultations" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="ratings_tab" prop:text="Ratings" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="sales_tab" prop:text="Sales" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="bar_tab" prop:text="Refreshment bar" prop:role="dashboard-tab"></anvil-component>
         <anvil-component type="Button" name="website_tab" prop:text="Website" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="attendance_tab" prop:text="Attendance &amp; overtime" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="bills_tab" prop:text="Utility bills" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="petty_cash_tab" prop:text="Petty cash" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="suppliers_tab" prop:text="Suppliers" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="support_services_tab" prop:text="Support services" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="marketing_tab" prop:text="Promotions &amp; tips" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="bonuses_tab" prop:text="Staff bonuses" prop:role="dashboard-tab"></anvil-component>
+        <anvil-component type="Button" name="consultation_questions_tab" prop:text="Consultation form editor" prop:role="dashboard-tab"></anvil-component>
       </div>
       <anvil-component type="Label" name="dashboard_feedback" prop:role="dashboard-feedback"></anvil-component>
     
@@ -43,6 +53,29 @@
         <anvil-component type="RepeatingPanel" name="all_bookings_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.BookingRow" prop:role="record-list"></anvil-component>
         <anvil-component type="Label" name="bookings_empty_label" prop:text="There are no bookings yet." prop:role="empty-message"></anvil-component>
       </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="invoices_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CLIENT BILLING</p><h2>Invoices</h2></div><p>Create and send booking invoices by email or SMS, then track the remaining balance.</p></div>
+        <anvil-component type="ColumnPanel" name="invoice_editor" prop:role="website-editor-section">
+          <div class="field-block"><label>Booking</label><anvil-component type="DropDown" name="invoice_booking_dropdown" prop:placeholder="Choose a booking"></anvil-component></div>
+          <div class="booking-submit-row"><anvil-component type="Button" name="send_invoice_email_button" prop:text="Send invoice by email" prop:role="primary-action"></anvil-component><anvil-component type="Button" name="send_invoice_sms_button" prop:text="Send invoice by SMS" prop:role="secondary-button"></anvil-component></div>
+        </anvil-component>
+        <anvil-component type="RepeatingPanel" name="invoice_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="invoice_records_empty" prop:text="Sent invoice history will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="payments_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PAYMENT REGISTER</p><h2>Bank and card payments</h2></div><p>Record payments received by bank transfer, Visa, or Mastercard against a booking invoice. This records receipts; it does not charge a card.</p></div>
+        <div class="bill-form">
+          <div class="field-block"><label>Invoice / booking</label><anvil-component type="DropDown" name="payment_invoice_dropdown" prop:placeholder="Choose an invoice"></anvil-component></div>
+          <div class="field-block"><label>Payment method</label><anvil-component type="DropDown" name="payment_method_input"></anvil-component></div>
+          <div class="field-block"><label>Amount received ($)</label><anvil-component type="TextBox" name="payment_amount_input" prop:type="number" prop:placeholder="0.00"></anvil-component></div>
+          <div class="field-block"><label>Bank / card reference (optional)</label><anvil-component type="TextBox" name="payment_reference_input" prop:placeholder="Transaction reference"></anvil-component></div>
+          <anvil-component type="Button" name="record_payment_button" prop:text="Record payment" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="payments_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="payments_empty_label" prop:text="Recorded payments will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
     
       <anvil-component type="ColumnPanel" name="team_panel" prop:role="dashboard-panel">
         <div class="panel-heading"><div><p class="eyebrow">PEOPLE &amp; ACCESS</p><h2>Team and roles</h2></div><p>Create staff accounts in the Users service, then choose Admin here to give someone full website and studio editing access.</p></div>
@@ -52,13 +85,15 @@
       </anvil-component>
     
       <anvil-component type="ColumnPanel" name="payroll_panel" prop:role="dashboard-panel">
-        <div class="panel-heading"><div><p class="eyebrow">PAYROLL RECORDS</p><h2>Gross pay tracker</h2></div><p>Prepare draft wage records from the hourly rates saved on team profiles.</p></div>
-        <div class="payroll-form">
+        <div class="panel-heading"><div><p class="eyebrow">PAYROLL RECORDS</p><h2>Salary dashboard</h2></div><anvil-component type="Label" name="salary_intro" prop:role="record-detail"></anvil-component></div>
+        <anvil-component type="Label" name="salary_rate_label" prop:role="record-detail"></anvil-component>
+        <anvil-component type="ColumnPanel" name="payroll_editor" prop:role="payroll-form">
           <div class="field-block"><label>Team member</label><anvil-component type="DropDown" name="payroll_employee"></anvil-component></div>
           <div class="field-block"><label>Pay period starts</label><anvil-component type="DatePicker" name="payroll_period" prop:format="MMM d, yyyy"></anvil-component></div>
-          <div class="field-block"><label>Hours worked</label><anvil-component type="TextBox" name="payroll_hours" prop:type="number" prop:placeholder="40"></anvil-component></div>
+          <div class="field-block"><label>Regular hours</label><anvil-component type="TextBox" name="payroll_hours" prop:type="number" prop:placeholder="40"></anvil-component></div>
+          <div class="field-block"><label>Overtime hours (1.5× rate)</label><anvil-component type="TextBox" name="payroll_overtime" prop:type="number" prop:placeholder="0"></anvil-component></div>
           <anvil-component type="Button" name="create_payroll_button" prop:text="Create draft" prop:role="primary-action"></anvil-component>
-        </div>
+        </anvil-component>
         <anvil-component type="RepeatingPanel" name="payroll_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.PayrollRow" prop:role="record-list"></anvil-component>
         <anvil-component type="Label" name="payroll_empty_label" prop:text="No payroll records have been created." prop:role="empty-message"></anvil-component>
         <p class="fine-print">This tracker calculates gross wages only. It does not calculate taxes, deductions, or send payments.</p>
@@ -179,8 +214,10 @@
             <div class="field-block"><label>Contact email</label><anvil-component type="TextBox" name="site_contact_email" prop:type="email"></anvil-component></div>
             <div class="field-block"><label>Contact phone</label><anvil-component type="TextBox" name="site_contact_phone" prop:type="tel"></anvil-component></div>
             <div class="field-block"><label>Studio address</label><anvil-component type="TextBox" name="site_contact_address"></anvil-component></div>
+            <div class="field-block"><label>Shop latitude (Ghana)</label><anvil-component type="TextBox" name="site_shop_latitude" prop:type="number" prop:placeholder="5.6037"></anvil-component></div>
+            <div class="field-block"><label>Shop longitude (Ghana)</label><anvil-component type="TextBox" name="site_shop_longitude" prop:type="number" prop:placeholder="-0.1870"></anvil-component></div>
             <div class="website-logo-field"><label>Site logo</label><anvil-component type="Image" name="site_logo_preview" prop:role="website-logo-preview"></anvil-component><anvil-component type="FileLoader" name="site_logo_loader" prop:text="Choose image" prop:role="secondary-button"></anvil-component><small>Use an image file under 5 MB.</small></div>
-          </div></div>
+          </div><div class="website-map-editor"><h4>Shop location preview · Ghana</h4><iframe anvil:dom-node="site_map_preview" title="Shop location preview within Ghana" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.50,4.40,1.30,11.30&amp;layer=mapnik&amp;marker=5.603700,-0.187000"></iframe><small>Edit the latitude and longitude above, then save to publish this pin.</small></div></div>
         <div class="website-editor-section"><h3>Homepage content</h3><div class="website-editor-grid">
             <div class="field-block"><label>Hero eyebrow</label><anvil-component type="TextBox" name="site_hero_eyebrow"></anvil-component></div>
             <div class="field-block"><label>Hero heading</label><anvil-component type="TextArea" name="site_hero_title"></anvil-component></div>
@@ -216,6 +253,127 @@
             <div class="field-block field-wide"><label>Available appointment times (24-hour, comma separated)</label><anvil-component type="TextBox" name="site_booking_slots" prop:placeholder="09:00, 11:00, 13:00, 15:00, 17:00"></anvil-component></div>
           </div></div>
         <div class="booking-submit-row"><anvil-component type="Button" name="save_website_button" prop:text="Save website settings" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="website_feedback" prop:role="booking-feedback"></anvil-component></div>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="attendance_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">STAFF TIME</p><h2>Attendance and overtime</h2></div><p>Record hours for each work day. Staff can submit their own hours; managers can record the full team.</p></div>
+        <div class="attendance-form">
+          <div class="field-block"><label>Team member</label><anvil-component type="DropDown" name="attendance_employee"></anvil-component></div>
+          <div class="field-block"><label>Work date</label><anvil-component type="DatePicker" name="attendance_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Regular hours</label><anvil-component type="TextBox" name="attendance_hours" prop:type="number" prop:placeholder="8"></anvil-component></div>
+          <div class="field-block"><label>Overtime hours</label><anvil-component type="TextBox" name="attendance_overtime" prop:type="number" prop:placeholder="0"></anvil-component></div>
+          <div class="field-block field-wide"><label>Notes (optional)</label><anvil-component type="TextBox" name="attendance_notes" prop:placeholder="Shift or attendance note"></anvil-component></div>
+          <anvil-component type="Button" name="add_attendance_button" prop:text="Save attendance" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="attendance_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="attendance_empty_label" prop:text="No attendance entries have been recorded." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="bills_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">STUDIO OPERATING COSTS</p><h2>Utility bills</h2></div><p>Save utility bill amounts, due dates, and a photo of each bill.</p></div>
+        <div class="bill-form">
+          <div class="field-block"><label>Bill type</label><anvil-component type="DropDown" name="bill_category"></anvil-component></div>
+          <div class="field-block"><label>Provider</label><anvil-component type="TextBox" name="bill_vendor" prop:placeholder="Electricity provider"></anvil-component></div>
+          <div class="field-block"><label>Amount ($)</label><anvil-component type="TextBox" name="bill_amount" prop:type="number" prop:placeholder="150"></anvil-component></div>
+          <div class="field-block"><label>Bill date</label><anvil-component type="DatePicker" name="bill_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Due date</label><anvil-component type="DatePicker" name="bill_due_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block field-wide"><label>Description</label><anvil-component type="TextBox" name="bill_description" prop:placeholder="Electricity bill for November"></anvil-component></div>
+          <div class="field-block"><label>Bill photo</label><anvil-component type="FileLoader" name="bill_photo_loader" prop:text="Upload bill photo" prop:role="secondary-button"></anvil-component></div>
+          <anvil-component type="Button" name="add_utility_bill_button" prop:text="Save utility bill" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="utility_bills_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.BillRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="utility_bills_empty" prop:text="Uploaded utility bills will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="petty_cash_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">SMALL EXPENSES</p><h2>Petty cash</h2></div><p>Log day-to-day cash expenses and the payment method used.</p></div>
+        <div class="bill-form">
+          <div class="field-block"><label>Category</label><anvil-component type="DropDown" name="petty_cash_category"></anvil-component></div>
+          <div class="field-block"><label>Expense date</label><anvil-component type="DatePicker" name="petty_cash_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Amount ($)</label><anvil-component type="TextBox" name="petty_cash_amount" prop:type="number" prop:placeholder="25.00"></anvil-component></div>
+          <div class="field-block"><label>Paid by</label><anvil-component type="DropDown" name="petty_cash_method"></anvil-component></div>
+          <div class="field-block field-wide"><label>Description</label><anvil-component type="TextBox" name="petty_cash_description" prop:placeholder="What was purchased?"></anvil-component></div>
+          <anvil-component type="Button" name="add_petty_cash_button" prop:text="Save expense" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="petty_cash_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="petty_cash_empty_label" prop:text="Petty cash entries will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="suppliers_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">VENDOR DIRECTORY</p><h2>Suppliers</h2></div><p>Keep supplier contacts, supplied goods or services, and quoted prices in one place.</p></div>
+        <div class="field-block editor-select"><label>Edit a supplier</label><anvil-component type="DropDown" name="supplier_edit_dropdown" prop:placeholder="Choose a supplier"></anvil-component></div>
+        <div class="bill-form">
+          <div class="field-block"><label>Supplier name</label><anvil-component type="TextBox" name="supplier_name" prop:placeholder="Supplier or company"></anvil-component></div>
+          <div class="field-block"><label>Category</label><anvil-component type="TextBox" name="supplier_category" prop:placeholder="Laundry, oils, linens"></anvil-component></div>
+          <div class="field-block"><label>Products or services</label><anvil-component type="TextBox" name="supplier_products" prop:placeholder="What they supply"></anvil-component></div>
+          <div class="field-block"><label>Quoted price ($)</label><anvil-component type="TextBox" name="supplier_price" prop:type="number" prop:placeholder="0.00"></anvil-component></div>
+          <div class="field-block"><label>Contact name</label><anvil-component type="TextBox" name="supplier_contact_name"></anvil-component></div>
+          <div class="field-block"><label>Phone or email</label><anvil-component type="TextBox" name="supplier_contact"></anvil-component></div>
+          <div class="field-block field-wide"><label>Notes</label><anvil-component type="TextBox" name="supplier_notes" prop:placeholder="Delivery terms or account details"></anvil-component></div>
+          <anvil-component type="Button" name="add_supplier_button" prop:text="Add supplier" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_supplier_button" prop:text="Save supplier changes" prop:role="secondary-button"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="suppliers_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="suppliers_empty_label" prop:text="Supplier records will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="support_services_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">FACILITIES &amp; TECH</p><h2>Support services</h2></div><p>Track service providers and maintenance requests for electrical, IT, air-conditioning, and other support.</p></div>
+        <div class="field-block editor-select"><label>Edit a support request</label><anvil-component type="DropDown" name="support_edit_dropdown" prop:placeholder="Choose a request"></anvil-component></div>
+        <div class="bill-form">
+          <div class="field-block"><label>Service type</label><anvil-component type="DropDown" name="support_service_type"></anvil-component></div>
+          <div class="field-block"><label>Provider</label><anvil-component type="TextBox" name="support_provider" prop:placeholder="Provider name"></anvil-component></div>
+          <div class="field-block"><label>Contact</label><anvil-component type="TextBox" name="support_contact" prop:placeholder="Phone or email"></anvil-component></div>
+          <div class="field-block"><label>Request date</label><anvil-component type="DatePicker" name="support_request_date" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Estimated / paid amount ($)</label><anvil-component type="TextBox" name="support_amount" prop:type="number" prop:placeholder="0.00"></anvil-component></div>
+          <div class="field-block"><label>Status</label><anvil-component type="DropDown" name="support_status"></anvil-component></div>
+          <div class="field-block field-wide"><label>Work needed</label><anvil-component type="TextBox" name="support_description" prop:placeholder="Describe the issue or service"></anvil-component></div>
+          <anvil-component type="Button" name="add_support_service_button" prop:text="Save support request" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_support_service_button" prop:text="Save request changes" prop:role="secondary-button"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="support_services_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="support_services_empty_label" prop:text="Support service requests will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="marketing_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CLIENT COMMUNICATIONS</p><h2>Promotions &amp; wellness tips</h2></div><p>Send a one-to-one email or SMS only to clients who opted in to that channel when booking.</p></div>
+        <div class="bill-form">
+          <div class="field-block"><label>Message type</label><anvil-component type="DropDown" name="marketing_type"></anvil-component></div>
+          <div class="field-block"><label>Channel</label><anvil-component type="DropDown" name="marketing_channel"></anvil-component></div>
+          <div class="field-block"><label>Consented customer</label><anvil-component type="DropDown" name="marketing_client"></anvil-component></div>
+          <div class="field-block"><label>Email subject (email only)</label><anvil-component type="TextBox" name="marketing_subject" prop:placeholder="A little care for you"></anvil-component></div>
+          <div class="field-block field-wide"><label>Message</label><anvil-component type="TextArea" name="marketing_content" prop:placeholder="Write your promotion or wellness tip"></anvil-component></div>
+          <anvil-component type="Button" name="send_marketing_button" prop:text="Send message" prop:role="primary-action"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="marketing_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="marketing_empty_label" prop:text="Sent promotion and tip history will appear here." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="bonuses_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">RECOGNITION</p><h2>Staff bonuses</h2></div><p>Managers can add bonuses. Each employee can review their own bonus history.</p></div>
+        <anvil-component type="ColumnPanel" name="bonus_editor" prop:role="bonus-form">
+          <div class="field-block"><label>Team member</label><anvil-component type="DropDown" name="bonus_employee"></anvil-component></div>
+          <div class="field-block"><label>Bonus date</label><anvil-component type="DatePicker" name="bonus_period" prop:format="MMM d, yyyy"></anvil-component></div>
+          <div class="field-block"><label>Amount ($)</label><anvil-component type="TextBox" name="bonus_amount" prop:type="number" prop:placeholder="100"></anvil-component></div>
+          <div class="field-block"><label>Reason</label><anvil-component type="TextBox" name="bonus_reason" prop:placeholder="Customer recognition"></anvil-component></div>
+          <anvil-component type="Button" name="add_staff_bonus_button" prop:text="Add bonus" prop:role="primary-action"></anvil-component>
+        </anvil-component>
+        <anvil-component type="RepeatingPanel" name="bonus_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="bonus_empty_label" prop:text="No bonus records are available." prop:role="empty-message"></anvil-component>
+      </anvil-component>
+
+      <anvil-component type="ColumnPanel" name="consultation_questions_panel" prop:role="dashboard-panel">
+        <div class="panel-heading"><div><p class="eyebrow">PUBLIC CLIENT INTAKE</p><h2>Edit consultation questions</h2></div><p>Admins and staff can add questions, make answers required, or hide questions from the client form.</p></div>
+        <div class="field-block editor-select"><label>Edit an existing question</label><anvil-component type="DropDown" name="consultation_question_edit_dropdown" prop:placeholder="Choose a question"></anvil-component></div>
+        <div class="question-editor-form">
+          <div class="field-block field-wide"><label>Question for customers</label><anvil-component type="TextArea" name="consultation_question_text" prop:placeholder="What should your therapist know before your session?"></anvil-component></div>
+          <anvil-component type="CheckBox" name="consultation_question_required" prop:text="Customer must answer this question"></anvil-component>
+          <anvil-component type="CheckBox" name="consultation_question_active" prop:text="Show this question on the public form"></anvil-component>
+          <anvil-component type="Button" name="add_consultation_question_button" prop:text="Add question" prop:role="primary-action"></anvil-component>
+          <anvil-component type="Button" name="save_consultation_question_button" prop:text="Save question changes" prop:role="secondary-button"></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="consultation_question_records_panel" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.RecordRow" prop:role="record-list"></anvil-component>
+        <anvil-component type="Label" name="consultation_questions_empty" prop:text="No custom questions yet. Add a question above." prop:role="empty-message"></anvil-component>
       </anvil-component>
     </div>
   </anvil-block>

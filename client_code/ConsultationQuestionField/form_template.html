@@ -1,0 +1,4 @@
+<anvil-form container="ColumnPanel" prop:role="field-block custom-consultation-question">
+  <anvil-component type="Label" name="question_label" prop:role="record-title" bind:text="self.item['label']"></anvil-component>
+  <anvil-component type="TextArea" name="answer_input" prop:placeholder="Your answer" writeback:text="self.item['answer']"></anvil-component>
+</anvil-form>

@@ -1062,3 +1062,47 @@ body {
   .bar-sale-form { grid-template-columns: 1fr; }
   .rating-comment { grid-column: auto; }
 }
+
+.shop-location-section { padding: 30px 10px 64px; }
+.website-map-editor { margin-top: 20px; padding: 15px; border: 1px solid var(--blank-border); background: var(--blank-surface); }
+.website-map-editor h4 { margin: 0 0 10px; color: var(--blank-primary-dark); font-family: Georgia, "Times New Roman", serif; font-size: 17px; font-weight: 400; }
+.website-map-editor iframe { display: block; width: 100%; height: 270px; border: 0; }
+.website-map-editor small { display: block; margin-top: 9px; color: var(--blank-muted); font-size: 10px; }
+.shop-map-frame { overflow: hidden; border: 1px solid var(--blank-border); background: var(--blank-surface); }
+.shop-map-frame iframe { display: block; width: 100%; height: clamp(260px, 42vw, 430px); border: 0; }
+.anvil-role-consultation-question-list > div { display: grid; gap: 14px; }
+.anvil-role-custom-consultation-question { padding: 14px; border: 1px solid var(--blank-border); background: var(--blank-surface); }
+.anvil-role-custom-consultation-question .anvil-role-record-title { margin-bottom: 7px; font-family: inherit; font-size: 12px; font-weight: 700; }
+.anvil-role-payroll-form,
+.attendance-form,
+.bill-form,
+.anvil-role-bonus-form,
+.question-editor-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 12px; margin: 0 0 18px; padding: 18px; border: 1px solid var(--blank-border); background: #f7f7f1; }
+.attendance-form .field-wide,
+.bill-form .field-wide,
+.question-editor-form .field-wide { grid-column: 1 / -1; }
+.anvil-role-utility-bill-card { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 16px; }
+.anvil-role-bill-photo { width: 130px; height: 110px; object-fit: cover; border: 1px solid var(--blank-border); background: var(--blank-surface-muted); }
+.anvil-role-utility-bill-card .record-main { display: grid; gap: 3px; }
+
+@media (max-width: 860px) {
+  .anvil-role-payroll-form,
+  .attendance-form,
+  .bill-form,
+  .anvil-role-bonus-form,
+  .question-editor-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .shop-location-section { padding: 24px 8px 42px; }
+  .anvil-role-payroll-form,
+  .attendance-form,
+  .bill-form,
+  .anvil-role-bonus-form,
+  .question-editor-form { grid-template-columns: 1fr; padding: 14px; }
+  .attendance-form .field-wide,
+  .bill-form .field-wide,
+  .question-editor-form .field-wide { grid-column: auto; }
+  .anvil-role-utility-bill-card { grid-template-columns: 84px minmax(0, 1fr); padding: 12px; }
+  .anvil-role-bill-photo { width: 84px; height: 90px; }
+}

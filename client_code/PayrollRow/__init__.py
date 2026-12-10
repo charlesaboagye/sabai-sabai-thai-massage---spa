@@ -13,6 +13,7 @@ class PayrollRow(PayrollRowTemplate):
         self._set_button()
 
     def _set_button(self):
+        self.payroll_status_button.visible = self.item.get("can_manage", False)
         self.payroll_status_button.text = "Mark paid" if self.item["status"] == "draft" else "Reopen draft"
 
     @handle("payroll_status_button", "click")

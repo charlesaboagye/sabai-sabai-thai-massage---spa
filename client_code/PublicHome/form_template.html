@@ -109,13 +109,17 @@
               <label>Email address</label><anvil-component type="TextBox" name="customer_email" prop:type="email" prop:placeholder="you@example.com"></anvil-component>
             </div>
             <div class="field-block">
-              <label>Phone number</label><anvil-component type="TextBox" name="customer_phone" prop:type="tel" prop:placeholder="(555) 000-0000"></anvil-component>
+              <label>Phone number</label><anvil-component type="TextBox" name="customer_phone" prop:type="tel" prop:placeholder="+233 24 000 0000"></anvil-component>
             </div>
             <div class="field-block">
               <label>Service address <span>REQUIRED FOR OUT-CALL</span></label><anvil-component type="TextBox" name="customer_address" prop:placeholder="Street, city, ZIP"></anvil-component>
             </div>
             <div class="field-block field-notes">
               <label>Anything we should know? <span>OPTIONAL</span></label><anvil-component type="TextBox" name="booking_notes" prop:placeholder="Share a focus area or a little context for your therapist."></anvil-component>
+            </div>
+            <div class="field-block field-notes">
+              <anvil-component type="CheckBox" name="email_marketing_opt_in" prop:text="Email me occasional promotions and wellness tips"></anvil-component>
+              <anvil-component type="CheckBox" name="sms_marketing_opt_in" prop:text="Text me occasional promotions and wellness tips"></anvil-component>
             </div>
           </div>
           <div class="booking-submit-row">
@@ -154,6 +158,7 @@
               <label>Health information relevant to massage</label><anvil-component type="TextArea" name="consultation_health_notes" prop:placeholder="Share only information relevant to your session"></anvil-component>
             </div>
           </div>
+          <anvil-component type="RepeatingPanel" name="custom_consultation_questions" prop:item_template="SABAI_SABAI_THAI_MASSAGE___SPA.ConsultationQuestionField" prop:role="consultation-question-list"></anvil-component>
           <anvil-component type="CheckBox" name="consultation_consent" prop:text="I consent to my therapist reviewing this information for my session."></anvil-component>
           <div class="booking-submit-row">
             <anvil-component type="Button" name="submit_consultation_button" prop:text="Save private consultation" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="consultation_feedback" prop:role="booking-feedback"></anvil-component>
@@ -184,6 +189,16 @@
           <div class="booking-submit-row">
             <anvil-component type="Button" name="submit_rating_button" prop:text="Send rating" prop:role="primary-action"></anvil-component><anvil-component type="Label" name="rating_feedback" prop:role="booking-feedback"></anvil-component>
           </div>
+        </div>
+      </section>
+
+      <section class="shop-location-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">VISIT THE STUDIO</p><h2>Find us in Ghana.</h2></div>
+          <p>Our in-call massage studio is marked on the map below.</p>
+        </div>
+        <div class="shop-map-frame">
+          <iframe anvil:dom-node="shop_location_map" title="SABAI SABAI Thai Massage &amp; Spa shop location in Ghana" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.50,4.40,1.30,11.30&amp;layer=mapnik&amp;marker=5.603700,-0.187000"></iframe>
         </div>
       </section>
     

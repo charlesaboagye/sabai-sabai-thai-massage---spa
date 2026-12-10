@@ -1,5 +1,17 @@
 allow_embedding: true
 db_schema:
+  attendance_records:
+    client: none
+    columns:
+    - {name: employee_email, type: string}
+    - {name: work_date, type: date}
+    - {name: hours, type: number}
+    - {name: overtime_hours, type: number}
+    - {name: notes, type: string}
+    - {name: recorded_by, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Staff Attendance
   bar_products:
     client: none
     columns:
@@ -57,6 +69,17 @@ db_schema:
     - {name: created_at, type: datetime}
     server: full
     title: Client Ratings
+  consultation_questions:
+    client: none
+    columns:
+    - {name: question, type: string}
+    - {name: required, type: bool}
+    - {name: active, type: bool}
+    - {name: sort_order, type: number}
+    - {name: created_at, type: datetime}
+    - {name: updated_at, type: datetime}
+    server: full
+    title: Consultation Questions
   consultations:
     client: none
     columns:
@@ -66,6 +89,7 @@ db_schema:
     - {name: pressure_preference, type: string}
     - {name: allergies, type: string}
     - {name: health_notes, type: string}
+    - {name: custom_answers, type: simpleObject}
     - {name: consent, type: bool}
     - {name: created_at, type: datetime}
     server: full
@@ -77,6 +101,8 @@ db_schema:
     - {name: full_name, type: string}
     - {name: phone, type: string}
     - {name: notes, type: string}
+    - {name: email_marketing_opt_in, type: bool}
+    - {name: sms_marketing_opt_in, type: bool}
     - {name: updated_at, type: datetime}
     server: full
     title: CRM Clients
@@ -92,18 +118,70 @@ db_schema:
     - {name: updated_at, type: datetime}
     server: full
     title: Inventory
+  invoice_payments:
+    client: none
+    columns:
+    - {name: booking_id, type: string}
+    - {name: invoice_number, type: string}
+    - {name: customer_email, type: string}
+    - {name: amount, type: number}
+    - {name: method, type: string}
+    - {name: reference, type: string}
+    - {name: recorded_by, type: string}
+    - {name: paid_at, type: datetime}
+    server: full
+    title: Invoice Payments
+  invoices:
+    client: none
+    columns:
+    - {name: booking_id, type: string}
+    - {name: invoice_number, type: string}
+    - {name: amount, type: number}
+    - {name: email_sent_at, type: datetime}
+    - {name: sms_sent_at, type: datetime}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Invoices
+  marketing_messages:
+    client: none
+    columns:
+    - {name: customer_email, type: string}
+    - {name: customer_name, type: string}
+    - {name: message_type, type: string}
+    - {name: channel, type: string}
+    - {name: subject, type: string}
+    - {name: content, type: string}
+    - {name: sent_at, type: datetime}
+    - {name: sent_by, type: string}
+    - {name: status, type: string}
+    server: full
+    title: Promotions and Tips
   payroll_records:
     client: none
     columns:
     - {name: employee_email, type: string}
     - {name: period_start, type: date}
     - {name: hours, type: number}
+    - {name: overtime_hours, type: number}
     - {name: hourly_rate, type: number}
     - {name: gross_pay, type: number}
     - {name: status, type: string}
     - {name: created_at, type: datetime}
     server: full
     title: Payroll
+  petty_cash_entries:
+    client: none
+    columns:
+    - {name: category, type: string}
+    - {name: description, type: string}
+    - {name: amount, type: number}
+    - {name: payment_method, type: string}
+    - {name: receipt, type: media}
+    - {name: expense_date, type: date}
+    - {name: recorded_by, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Petty Cash
   services:
     client: none
     columns:
@@ -122,6 +200,46 @@ db_schema:
     - {name: logo, type: media}
     server: full
     title: Website Settings
+  staff_bonuses:
+    client: none
+    columns:
+    - {name: employee_email, type: string}
+    - {name: period_start, type: date}
+    - {name: amount, type: number}
+    - {name: reason, type: string}
+    - {name: created_by, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Staff Bonuses
+  suppliers:
+    client: none
+    columns:
+    - {name: name, type: string}
+    - {name: category, type: string}
+    - {name: products_or_services, type: string}
+    - {name: quoted_price, type: number}
+    - {name: contact_name, type: string}
+    - {name: phone, type: string}
+    - {name: email, type: string}
+    - {name: notes, type: string}
+    - {name: active, type: bool}
+    - {name: updated_at, type: datetime}
+    server: full
+    title: Suppliers
+  support_services:
+    client: none
+    columns:
+    - {name: provider_name, type: string}
+    - {name: service_type, type: string}
+    - {name: description, type: string}
+    - {name: status, type: string}
+    - {name: amount, type: number}
+    - {name: request_date, type: date}
+    - {name: contact, type: string}
+    - {name: created_by, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Support Services
   therapist_profiles:
     client: none
     columns:
@@ -155,6 +273,20 @@ db_schema:
       type: number
     server: full
     title: Users
+  utility_bills:
+    client: none
+    columns:
+    - {name: vendor, type: string}
+    - {name: category, type: string}
+    - {name: description, type: string}
+    - {name: amount, type: number}
+    - {name: bill_date, type: date}
+    - {name: due_date, type: date}
+    - {name: photo, type: media}
+    - {name: entered_by, type: string}
+    - {name: created_at, type: datetime}
+    server: full
+    title: Utility Bills
 metadata: {description: Book restorative massage and manage your wellness studio., logo_img: 'asset:SABAI SABAI LOGO.jpg', title: SABAI SABAI THAI MASSAGE & SPA}
 name: SABAI SABAI THAI MASSAGE & SPA
 native_deps:
@@ -165,6 +297,16 @@ runtime_options:
   client_version: '3'
   server_spec: {base: python314}
   version: 3
+secrets:
+  TWILIO_ACCOUNT_SID:
+    type: secret
+    value: {CVG4NW7LH5ZR6BTW: ''}
+  TWILIO_AUTH_TOKEN:
+    type: secret
+    value: {CVG4NW7LH5ZR6BTW: ''}
+  TWILIO_MESSAGING_SERVICE_SID:
+    type: secret
+    value: {CVG4NW7LH5ZR6BTW: ''}
 services:
 - client_config: {enable_split: false, enable_v2: false}
   server_config: {auto_create_missing_columns: true}
@@ -195,4 +337,8 @@ services:
 - client_config: {}
   server_config: {}
   source: /runtime/services/stripe.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/email.yml
+- {source: /runtime/services/anvil/secrets.yml}
 startup: {module: PublicHome, type: form}

@@ -1,0 +1,9 @@
+<anvil-form container="ColumnPanel" prop:role="record-card utility-bill-card">
+  <anvil-component type="Image" name="bill_photo" prop:role="bill-photo" bind:source="self.item['photo']"></anvil-component>
+  <div class="record-main">
+    <anvil-component type="Label" name="bill_vendor" prop:role="record-title" bind:text="self.item['vendor']"></anvil-component>
+    <anvil-component type="Label" name="bill_detail" prop:role="record-detail" bind:text="self.item['description']"></anvil-component>
+    <anvil-component type="Label" name="bill_amount" prop:role="record-detail" bind:text="self.item['amount_label']"></anvil-component>
+    <anvil-component type="Label" name="bill_dates" prop:role="record-detail" bind:text="self.item['date_detail']"></anvil-component>
+  </div>
+</anvil-form>

@@ -51,8 +51,19 @@ class PublicHome(PublicHomeTemplate):
             if value
         )
         self.site_logo_image.source = site["logo"] or "_/theme/SABAI SABAI LOGO.jpg"
+        latitude = settings["shop_latitude"]
+        longitude = settings["shop_longitude"]
+        self.dom_nodes["shop_location_map"].src = (
+            "https://www.openstreetmap.org/export/embed.html?bbox=-3.50,4.40,1.30,11.30&layer=mapnik&marker={:.6f},{:.6f}"
+        ).format(latitude, longitude)
         self.services = anvil.server.call("get_public_services")
         self.therapists = anvil.server.call("get_public_therapists")
+        self.consultation_questions = anvil.server.call("get_public_consultation_questions")
+        self.custom_consultation_questions.items = [{
+            "id": question["id"],
+            "label": question["question"] + (" · Required" if question["required"] else " · Optional"),
+            "answer": "",
+        } for question in self.consultation_questions]
         self.services_panel.items = self.services
         self.therapists_panel.items = self.therapists
         self.therapist_dropdown.items = [
@@ -162,6 +173,8 @@ class PublicHome(PublicHomeTemplate):
             self.customer_phone.text,
             self.customer_address.text,
             self.booking_notes.text,
+            self.email_marketing_opt_in.checked,
+            self.sms_marketing_opt_in.checked,
         )
         self.booking_feedback.text = result["message"]
         if result["ok"]:
@@ -175,6 +188,8 @@ class PublicHome(PublicHomeTemplate):
             self.customer_phone.text = ""
             self.customer_address.text = ""
             self.booking_notes.text = ""
+            self.email_marketing_opt_in.checked = False
+            self.sms_marketing_opt_in.checked = False
             self._refresh_times()
 
     @handle("submit_consultation_button", "click")
@@ -188,6 +203,7 @@ class PublicHome(PublicHomeTemplate):
             self.consultation_allergies.text,
             self.consultation_health_notes.text,
             self.consultation_consent.checked,
+            [{"id": item["id"], "answer": item["answer"]} for item in self.custom_consultation_questions.items],
         )
         self.consultation_feedback.text = result["message"]
         self.consultation_feedback.role = "booking-success" if result["ok"] else "booking-error"
